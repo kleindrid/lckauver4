@@ -138,10 +138,18 @@ export const PhotosApp: React.FC<{
           </button>
 
           <div className="min-w-0 px-2 text-center">
-            <p className="truncate text-[13px] font-semibold text-zinc-950">
-              {selected.title}
-            </p>
-            <p className="truncate text-[11px] text-zinc-500">
+            {selected.title && (
+              <p className="truncate text-[13px] font-semibold text-zinc-950">
+                {selected.title}
+              </p>
+            )}
+            <p
+              className={`truncate ${
+                selected.title
+                  ? 'text-[11px] text-zinc-500'
+                  : 'text-[12.5px] font-semibold text-zinc-900'
+              }`}
+            >
               {filtered.length > 1 && selectedIndex >= 0
                 ? `${selectedIndex + 1} of ${filtered.length} · `
                 : ''}
@@ -150,18 +158,20 @@ export const PhotosApp: React.FC<{
           </div>
 
           <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setShowInfo((v) => !v)}
-              aria-label="Photo info"
-              className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-                showInfo
-                  ? 'bg-zinc-950 text-white'
-                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-              }`}
-            >
-              <Info className="h-4 w-4" />
-            </button>
+            {(selected.title || selected.caption || selected.location) && (
+              <button
+                type="button"
+                onClick={() => setShowInfo((v) => !v)}
+                aria-label="Photo info"
+                className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+                  showInfo
+                    ? 'bg-zinc-950 text-white'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
+              >
+                <Info className="h-4 w-4" />
+              </button>
+            )}
             {!readOnly && (
               <button
                 type="button"
@@ -233,32 +243,38 @@ export const PhotosApp: React.FC<{
             </>
           )}
 
-          {showInfo && !hideChrome && (
-            <div className="absolute right-3 bottom-3 left-3 z-30 rounded-2xl border border-zinc-200 bg-white/95 p-3.5 text-left shadow-xl backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
-                  {sourceLabel}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowInfo(false)}
-                  className="text-zinc-400 hover:text-zinc-700"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+          {showInfo &&
+            !hideChrome &&
+            Boolean(selected.title || selected.caption || selected.location) && (
+              <div className="absolute right-3 bottom-3 left-3 z-30 rounded-2xl border border-zinc-200 bg-white/95 p-3.5 text-left shadow-xl backdrop-blur-xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
+                    {sourceLabel}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowInfo(false)}
+                    className="text-zinc-400 hover:text-zinc-700"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                {selected.title && (
+                  <p className="mt-1 text-[14.5px] font-bold text-zinc-950">
+                    {selected.title}
+                  </p>
+                )}
+                {selected.caption && (
+                  <p className="mt-0.5 text-[12px] text-zinc-600">
+                    {selected.caption}
+                  </p>
+                )}
+                <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-2 text-[11px] text-zinc-500">
+                  <span>{selected.location}</span>
+                  <span>{selected.date}</span>
+                </div>
               </div>
-              <p className="mt-1 text-[14.5px] font-bold text-zinc-950">
-                {selected.title}
-              </p>
-              <p className="mt-0.5 text-[12px] text-zinc-600">
-                {selected.caption}
-              </p>
-              <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-2 text-[11px] text-zinc-500">
-                <span>{selected.location}</span>
-                <span>{selected.date}</span>
-              </div>
-            </div>
-          )}
+            )}
         </div>
 
         {/* Bottom Filmstrip & Favorite Action */}
@@ -304,7 +320,9 @@ export const PhotosApp: React.FC<{
           )}
 
           <div className="flex items-center justify-between px-3">
-            <span className="text-[11.5px] text-zinc-500">{selected.location}</span>
+            <span className="text-[11.5px] text-zinc-500">
+              {selected.location || selected.date}
+            </span>
             <button
               type="button"
               onClick={() => onToggleFav(selected.id)}

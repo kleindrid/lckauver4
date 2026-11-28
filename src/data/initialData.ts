@@ -77,6 +77,7 @@ const RAW_SOCIAL_MEDIA_AVATARS: Record<string, string> = {
   siwoo: '/assets/aistudio/siwoo_cb90276a.jpg',
   suhwan: '/assets/aistudio/suhwan_4520cf29.jpg',
   eunji: '/assets/aistudio/eunji_3e4b949a.jpg',
+  jinseong: '/assets/aistudio/image_6662ae42.png',
   twinskulls: '/assets/aistudio/image_27a05910.png',
 };
 
@@ -1827,6 +1828,143 @@ export const CH9_JOURNAL_AFTER_LIBRARY_RIDE_ADDENDUM =
   loadJournalAddendumById('ch9_library_ride') ??
   "Update (12:24): Drove to campus at noon with Minhyung's belongings. Inside the central library, I spotted Jaehyuk hurrying away from a research terminal still displaying a medical article before Minseok called out to me. I handed over Minhyung's bag at the car and agreed to drive Minseok home. On the way, his flat composure struck a nerve—he brushed off Kwanghee's death, called himself dissociated on autopilot, and claimed he trusts me because he's the only survivor who saw the killer face-to-face and knows Kwanghee is dead even without a body. When he ran into a corner minimarket near his place, he left his unlocked phone right on the passenger seat. With Kyu I already have leads, but on Jihoon—caught at McDonald's during the crime window—I have almost nothing. I picked up Minseok's phone and rolled up the windows.";
 
+export const CH9_MINSEOK_RETURN_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch9-minseok-return') ?? {
+    id: 'narration-ch9-minseok-return',
+    chapter: 9,
+    title: 'Outside His Building — One More Chance',
+    location: "Outside Minseok's Building",
+    dateTime: 'Thu, Oct 29 · 12:34',
+    summary:
+      "Sanghyeok puts Minseok's phone back seconds before he returns. Outside his building, Minseok drops his detached act—telling Sanghyeok he knows he is investigating, that he only wants revenge for the two people he lost, and giving him one more chance.",
+    beats: [],
+  };
+
+export const CH9_MINSEOK_RETURN_SUBTITLES: BlackScreenSubtitleBeat[] =
+  CH9_MINSEOK_RETURN_NARRATION_MEMO.beats;
+
+export const CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM =
+  "Update (12:34): I locked Minseok's phone and returned it to the passenger seat right before he got back from the minimarket. When we parked outside his building, he didn't move to leave—he looked straight at me and said he knows I'm investigating everything. He swore he's someone I can trust, that the killer took away two people he loved deeply and scarred him mentally and physically, and that all he wants is revenge and an end to this nightmare. I couldn't risk blowing my cover, so I stayed silent. Before stepping out toward his house, his voice dropped lower than usual: 'I'll give you one more chance.'";
+
+export const CH9_WANGHO_DNA_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'wh-sh-1',
+    sender: 'them',
+    text: 'SANGHYEOK I NEED YOU IT JUST CAME OUT',
+    time: '14:00',
+  },
+  {
+    id: 'wh-sh-2',
+    sender: 'them',
+    text: "I'VE BEEN REFRESHING THE CLINIC PORTAL FOR TWO HOURS STRAIGHT",
+    time: '14:00',
+  },
+  {
+    id: 'wh-sh-3',
+    sender: 'them',
+    text: "IT CAME BACK POSITIVE OH MY GOD IT'S POSITIVE",
+    time: '14:01',
+  },
+  {
+    id: 'wh-sh-4',
+    sender: 'them',
+    text: "GEUMJAE IS REALLY MY BROTHER SANGHYEOK HE'S MY BROTHER",
+    time: '14:01',
+  },
+  {
+    id: 'wh-sh-5',
+    sender: 'them',
+    text: "I'm shaking so badly I don't know what to do right now what do I do????",
+    time: '14:02',
+  },
+];
+
+export const CH9_WANGHO_DNA_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'wh-sh-6',
+    sender: 'me',
+    text: 'Wangho, breathe. Stay calm right now.',
+    time: '14:03',
+  },
+  {
+    id: 'wh-sh-7',
+    sender: 'me',
+    text: "Don't do anything rash, and don't change your routine around him or anyone else.",
+    time: '14:04',
+  },
+  {
+    id: 'wh-sh-8',
+    sender: 'them',
+    text: "What do you mean don't do anything???? He's my damn brother, I need to have a real talk with him—I need to get him out of there",
+    time: '14:05',
+    delayMs: 3600,
+  },
+  {
+    id: 'wh-sh-9',
+    sender: 'me',
+    text: 'Listen carefully to what I’m telling you. If Geumjae is your missing brother, his mother is a key piece in all of this.',
+    time: '14:07',
+  },
+  {
+    id: 'wh-sh-10',
+    sender: 'me',
+    text: "She's extremely suspicious. If he was kidnapped or bought illegally, that woman was involved in a serious crime.",
+    time: '14:08',
+  },
+  {
+    id: 'wh-sh-11',
+    sender: 'me',
+    text: 'Be very careful around her. Any hint that you know the truth could put both you and Geumjae in danger.',
+    time: '14:09',
+  },
+  {
+    id: 'wh-sh-12',
+    sender: 'them',
+    text: "I... I understand. I'll be careful, I'm sorry.",
+    time: '14:11',
+    delayMs: 2800,
+  },
+  {
+    id: 'wh-sh-13',
+    sender: 'them',
+    text: 'Can you come over to my place right now? Please, I just want to be with you and show you a few things...',
+    time: '14:12',
+    delayMs: 3400,
+  },
+  {
+    id: 'wh-sh-14',
+    sender: 'me',
+    text: "Are you sure that's a good idea right now, Wangho?",
+    time: '14:14',
+  },
+  {
+    id: 'wh-sh-15',
+    sender: 'them',
+    text: 'I am, it really helps having you close by right now.',
+    time: '14:15',
+    delayMs: 2800,
+  },
+  {
+    id: 'wh-sh-16',
+    sender: 'me',
+    text: "Alright, I'll come over. But I can't stay long because of some things I need to take care of.",
+    time: '14:17',
+  },
+  {
+    id: 'wh-sh-17',
+    sender: 'them',
+    text: "No problem! Just having you come over is already huge. I'll make something while I wait for you, don't take too long!",
+    time: '14:18',
+    delayMs: 3200,
+  },
+];
+
+export const CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM =
+  "Update (14:18): Back at the dorm at 14:00, Wangho messaged me in complete shock—the DNA test came back positive. Geumjae is really his missing younger brother. I had to talk him down from confronting Geumjae or tipping off the woman raising him; if Geumjae was kidnapped or bought, she's directly tied to a major crime and could put both of them in danger if she realizes Wangho knows. Wangho asked me to come over to his place right away to calm down and show me a few things. I agreed to stop by briefly before heading back to my own investigation.";
+
+export const CH9_NIGHT_JOURNAL_UPDATE_TEXT =
+  "Update (22:00 — Wangho's Residence): Han Wangho received the DNA test results. The lab report came back positive for a sibling match with Geumjae. I carried out a detailed visual inspection of the document (letterhead, formatting, signatures, and protocol data): at first glance, no formal irregularities or obvious signs of tampering were detected. The paperwork appears legitimate. Despite the documentary validation, I maintain strong analytical reservations. There is a dissonance in the timeline and broader context that triggers a manipulation alert. I chose not to voice my suspicions for now: the subject (Wangho) is in a state of extreme emotional vulnerability and euphoria. An immediate challenge without solid material evidence would destabilize him. I spent the afternoon at the subject's residence. He showed me personal files, childhood photos, and health records from his original family. During the review of the infant photographic material, I performed a preliminary phenotypic comparison. I found no anatomical correspondence or distinct facial markers between the child in the photos and Geumjae's current bone structure. However, the visual examination was superficial. I need to investigate this further.";
+
 
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
@@ -2170,6 +2308,16 @@ const BASE_CHARACTER_ACCOUNTS: CharacterAccount[] = [
     followers: '648',
     following: '304',
     avatarPalette: ['#0ea5e9', '#1e3a8a'],
+  },
+  {
+    id: 'jinseong',
+    name: 'Park Jinseong',
+    xHandle: '@jinseong_p',
+    igHandle: 'jinseong.p',
+    bio: '28',
+    followers: '214',
+    following: '87',
+    avatarPalette: ['#18181b', '#3f3f46'],
   },
   {
     id: 'twinskulls',
@@ -2633,7 +2781,7 @@ export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
     subtitle: 'Online',
     number: '+82 10-4489-1120',
     avatarUrl: SOCIAL_MEDIA_AVATARS.suhwan,
-    lastTime: 'Mon · 11:08',
+    lastTime: 'Tue · 20:28',
     unread: 0,
     messages: [
       {
@@ -2650,90 +2798,89 @@ export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
         time: 'Tuesday, 20:08',
       },
       {
-        id: 'ms-sh-1',
+        id: 'ms-sh-3',
         sender: 'me',
         text: "I saw your tweets earlier...",
         time: 'Tuesday, 20:05',
         read: true,
       },
       {
-        id: 'ms-sh-2',
+        id: 'ms-sh-4',
         sender: 'them',
         text: "it's fine, don't worry about it",
         time: 'Tuesday, 20:08',
       },
       {
-        id: 'ms-sh-3',
+        id: 'ms-sh-5',
         sender: 'me',
         text: "you can ask me if you need anything, seriously",
         time: 'Tuesday, 20:09',
         read: true,
       },
       {
-        id: 'ms-sh-4',
+        id: 'ms-sh-6',
         sender: 'them',
         text: "its ok",
         time: 'Tuesday, 20:11',
       },
       {
-        id: 'ms-sh-5',
+        id: 'ms-sh-7',
         sender: 'me',
         text: "Wooje was actually talking about you earlier",
         time: 'Tuesday, 20:13',
         read: true,
       },
       {
-        id: 'ms-sh-6',
+        id: 'ms-sh-8',
         sender: 'them',
         text: "wait seriously? what?",
         time: 'Tuesday, 20:15',
       },
       {
-        id: 'ms-sh-7',
+        id: 'ms-sh-9',
         sender: 'me',
         text: "nothing crazy, just that you're really cool and he wanted to get closer to you",
         time: 'Tuesday, 20:17',
         read: true,
       },
       {
-        id: 'ms-sh-8',
+        id: 'ms-sh-10',
         sender: 'them',
         text: "I wanted to get to know him better too but rn is a terrible time",
         time: 'Tuesday, 20:20',
       },
       {
-        id: 'ms-sh-9',
+        id: 'ms-sh-11',
         sender: 'me',
         text: "I get that, but he still wants to see you, even if it's just going to the movies or something",
         time: 'Tuesday, 20:22',
         read: true,
       },
       {
-        id: 'ms-sh-10',
+        id: 'ms-sh-12',
         sender: 'them',
         text: "I'll think about it",
         time: 'Tuesday, 20:24',
       },
       {
-        id: 'ms-sh-11',
+        id: 'ms-sh-13',
         sender: 'me',
         text: "ok",
         time: 'Tuesday, 20:24',
       },
       {
-        id: 'ms-sh-12',
+        id: 'ms-sh-14',
         sender: 'me',
         text: "Wooje is a little clingy sometimes, so don't be mean to him",
         time: 'Tuesday, 20:26',
         read: true,
       },
       {
-        id: 'ms-sh-13',
+        id: 'ms-sh-15',
         sender: 'them',
         text: "don't worry hyung",
         time: 'Tuesday, 20:28',
       },
-
     ],
   },
   {
@@ -2806,168 +2953,168 @@ export const MINSEOK_PHONE_NOTES: NoteItem[] = [
 export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
   {
     id: 'ms-photo-1',
-    title: 'Bath Time',
+    title: '',
     date: 'Oct 28 · 21:14',
-    location: 'Gyeong-gwan',
+    location: '',
     palette: ['#f5ebe0', '#e3d5ca', '#d5bdaf'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
     ),
     favorite: true,
-    caption: 'Looks completely betrayed after getting washed.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-2',
-    title: 'Tiny Chaos',
+    title: '',
     date: 'Oct 27 · 19:40',
-    location: 'Seongnam House',
+    location: '',
     palette: ['#cbd5e1', '#94a3b8', '#475569'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/4b305bbba9ba2151b0e68931d2303492_9f35d319.jpg'
     ),
     favorite: true,
-    caption: 'Mid-bark blur on the living room sofa.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-3',
-    title: 'Car Ride Selfie',
+    title: '',
     date: 'Oct 26 · 15:22',
-    location: 'Seongnam-ro',
+    location: '',
     palette: ['#7f1d1d', '#991b1b', '#1f2937'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
     ),
     favorite: false,
-    caption: 'Stuck in afternoon traffic heading back toward campus.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-4',
-    title: 'Salon Check',
+    title: '',
     date: 'Oct 25 · 14:10',
-    location: 'Downtown Gyeong-gwan',
+    location: '',
     palette: ['#78350f', '#92400e', '#d6d3d1'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
     ),
     favorite: false,
-    caption: 'Quick trim before the weekend.',
+    caption: '',
     source: 'gallery',
   },
   {
     id: 'ms-photo-5',
-    title: 'Late Dinner Pasta',
+    title: '',
     date: 'Oct 24 · 22:05',
-    location: 'Seongnam House · Living Room',
+    location: '',
     palette: ['#44403c', '#78716c', '#d6d3d1'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
     ),
     favorite: false,
-    caption: 'Couch dinner after lecture.',
+    caption: '',
     source: 'gallery',
   },
   {
     id: 'ms-photo-6',
-    title: 'Night Patio',
+    title: '',
     date: 'Oct 24 · 20:18',
-    location: 'Seongnam-ro Café Street',
+    location: '',
     palette: ['#18181b', '#27272a', '#ea580c'],
     dataUrl: resolveAssetUrl(
       '/assets/aistudio/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
     ),
     favorite: false,
-    caption: 'Stopped by the outdoor counter for warm tea.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-7',
-    title: 'Iced Drinks & Digicams',
+    title: '',
     date: 'Oct 23 · 15:45',
-    location: 'Campus Courtyard Café',
+    location: '',
     palette: ['#3f6212', '#78350f', '#a8a29e'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_e56e31dc.png'),
     favorite: true,
-    caption: 'Four iced drinks and two old silver cameras on the bench.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-8',
-    title: 'Bungeoppang Stop',
+    title: '',
     date: 'Oct 23 · 17:10',
-    location: 'Alleyway Bakery',
+    location: '',
     palette: ['#b45309', '#d97706', '#a8a29e'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_2e5740ba.png'),
     favorite: false,
-    caption: 'Warm fish-shaped pastries before heading home.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-9',
-    title: 'Autumn Walk',
+    title: '',
     date: 'Oct 22 · 17:55',
-    location: 'Gyeong-gwan Campus Path',
+    location: '',
     palette: ['#365314', '#57534e', '#d6d3d1'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_b5cbfff4.png'),
     favorite: false,
-    caption: 'Taking selfies by the stone wall covered in fallen leaves.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-10',
-    title: 'Midnight Watermelon',
+    title: '',
     date: 'Oct 21 · 23:40',
-    location: 'Seongnam House',
+    location: '',
     palette: ['#be123c', '#fda4af', '#f5f5f4'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_90f10aa1.png'),
     favorite: false,
-    caption: 'Splitting two bowls of cold watermelon on the bed.',
+    caption: '',
     source: 'gallery',
   },
   {
     id: 'ms-photo-11',
-    title: 'Café Shift Laugh',
+    title: '',
     date: 'Oct 20 · 13:20',
-    location: 'Campus Arena Café',
+    location: '',
     palette: ['#991b1b', '#d97706', '#e7e5e4'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_18b40cbf.png'),
     favorite: true,
-    caption: 'Behind the counter during afternoon rush.',
+    caption: '',
     source: 'gallery',
   },
   {
     id: 'ms-photo-12',
-    title: 'Latte Prep',
+    title: '',
     date: 'Oct 20 · 13:24',
-    location: 'Campus Arena Café',
+    location: '',
     palette: ['#57534e', '#a8a29e', '#fef3c7'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_e32903d9.png'),
     favorite: false,
-    caption: 'Concentrating way too hard on pouring milk.',
+    caption: '',
     source: 'gallery',
   },
   {
     id: 'ms-photo-13',
-    title: 'Glass Escalator',
+    title: '',
     date: 'Oct 19 · 16:05',
-    location: 'Gyeong-gwan Station',
+    location: '',
     palette: ['#0f172a', '#475569', '#bae6fd'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_2f71bb48.png'),
     favorite: false,
-    caption: 'Heading downstairs after grabbing takeout.',
+    caption: '',
     source: 'camera',
   },
   {
     id: 'ms-photo-14',
-    title: 'Campus Sidewalk',
+    title: '',
     date: 'Oct 18 · 11:30',
-    location: 'Engineering Quad',
+    location: '',
     palette: ['#334155', '#94a3b8', '#e2e8f0'],
     dataUrl: resolveAssetUrl('/assets/aistudio/image_34e6aa77.png'),
     favorite: false,
-    caption: 'Rushing past the quad before morning lecture.',
+    caption: '',
     source: 'camera',
   },
 ];

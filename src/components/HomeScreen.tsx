@@ -42,15 +42,17 @@ const BOTTOM_ROW_APPS: { id: AppId; label: string }[] = [
 ];
 
 const MINSEOK_ROW_1_APPS: { id: AppId; label: string }[] = [
+  { id: 'photos', label: 'Photos' },
   { id: 'notes', label: 'Notes' },
   { id: 'maps', label: 'Maps' },
   { id: 'calendar', label: 'Calendar' },
-  { id: 'weather', label: 'Weather' },
 ];
 
 const MINSEOK_ROW_2_APPS: { id: AppId; label: string }[] = [
+  { id: 'weather', label: 'Weather' },
   { id: 'x', label: 'X' },
   { id: 'instagram', label: 'Instagram' },
+  { id: 'camera', label: 'Camera' },
 ];
 
 const MINSEOK_GAMES: { id: MinseokGameId; label: string }[] = [

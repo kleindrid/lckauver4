@@ -12,6 +12,7 @@ import {
   DirectMessageThread,
   IgPost,
   JournalEntry,
+  JournalScriptedIntro,
   LanguageMode,
   MailItem,
   MailScriptedCompose,
@@ -93,12 +94,19 @@ import {
   CH9_JOURNAL_AFTER_HYUNJUN_GUARDS_ADDENDUM,
   CH9_JOURNAL_AFTER_LIBRARY_RIDE_ADDENDUM,
   CH9_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM,
+  CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM,
+  CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM,
   CH9_JOURNAL_ENTRY,
   CH9_KANG_KEYS_REPLY_MAIL,
   CH9_LIBRARY_RIDE_NARRATION_MEMO,
   CH9_LIBRARY_RIDE_SUBTITLES,
   CH9_MINSEOK_IG_DM_OPENING,
   CH9_MINSEOK_IG_DM_SCRIPT,
+  CH9_MINSEOK_RETURN_NARRATION_MEMO,
+  CH9_MINSEOK_RETURN_SUBTITLES,
+  CH9_NIGHT_JOURNAL_UPDATE_TEXT,
+  CH9_WANGHO_DNA_OPENING,
+  CH9_WANGHO_DNA_SCRIPT,
   CHAPTERS,
   CHARACTER_ACCOUNTS,
   getCallLogsForChapter,
@@ -509,6 +517,17 @@ const CH9_MINSEOK_DM_NOTIFICATION: PushNotification = {
   time: '08:41',
   targetApp: 'instagram',
   targetDmAccountId: 'minseok',
+};
+
+const CH9_WANGHO_DNA_NOTIFICATION: PushNotification = {
+  id: 'notif-ch9-wangho-dna',
+  app: 'whatsapp',
+  title: 'Han Wangho',
+  body: 'SANGHYEOK I NEED YOU IT JUST CAME OUT',
+  time: '14:00',
+  urgent: true,
+  targetApp: 'whatsapp',
+  targetChatId: 'unknown',
 };
 
 const INITIAL_SAFARI_TABS: SafariTab[] = [
@@ -959,6 +978,22 @@ export default function App() {
   const [minseokGameToast, setMinseokGameToast] = useState<string | null>(null);
   const [ch9MinseokCheckedJihoon, setCh9MinseokCheckedJihoon] = useState(false);
   const [ch9MinseokCheckedKyu, setCh9MinseokCheckedKyu] = useState(false);
+  const [ch9MinseokCheckedGallery, setCh9MinseokCheckedGallery] = useState(false);
+  const [ch9MinseokReturnScenePhase, setCh9MinseokReturnScenePhase] = useState<
+    'subtitles' | null
+  >(null);
+  const [ch9MinseokReturnSceneStep, setCh9MinseokReturnSceneStep] = useState(0);
+  const [ch9MinseokReturnSceneCompleted, setCh9MinseokReturnSceneCompleted] =
+    useState(false);
+  const [ch9AfternoonFadeTransition, setCh9AfternoonFadeTransition] =
+    useState(false);
+  const [ch9WanghoDnaDispatched, setCh9WanghoDnaDispatched] = useState(false);
+  const [ch9NightFadeTransition, setCh9NightFadeTransition] = useState(false);
+  const [ch9NightJournalStarted, setCh9NightJournalStarted] = useState(false);
+  const [ch9NightJournalCompleted, setCh9NightJournalCompleted] =
+    useState(false);
+  const ch9AfternoonFadeTriggeredRef = useRef(false);
+  const ch9NightFadeTriggeredRef = useRef(false);
 
   const activeIgDmAccountIdRef = useRef<string | null>(null);
   activeIgDmAccountIdRef.current = activeIgDmAccountId;
@@ -5732,8 +5767,311 @@ export default function App() {
     );
   };
 
+  useEffect(() => {
+    if (ch9MinseokReturnScenePhase !== 'subtitles') return;
+    if (ch9MinseokReturnSceneStep >= CH9_MINSEOK_RETURN_SUBTITLES.length - 1) {
+      return;
+    }
+
+    const currentBeat = CH9_MINSEOK_RETURN_SUBTITLES[ch9MinseokReturnSceneStep];
+    const timer = setTimeout(() => {
+      setCh9MinseokReturnSceneStep((prev) =>
+        Math.min(prev + 1, CH9_MINSEOK_RETURN_SUBTITLES.length - 1)
+      );
+    }, getNarrationBeatDurationMs(currentBeat?.text));
+
+    return () => clearTimeout(timer);
+  }, [ch9MinseokReturnScenePhase, ch9MinseokReturnSceneStep]);
+
+  const handleFinishCh9MinseokReturnScene = () => {
+    setCh9MinseokReturnScenePhase(null);
+    setCh9MinseokReturnSceneCompleted(true);
+    setActivePhoneOwner('sanghyeok');
+    setIsLocked(false);
+    setActiveApp(null);
+    setActiveChatId(null);
+    setSearchOpen(false);
+    setControlCenterOpen(false);
+    setMinseokGameToast(null);
+    advancePhoneTime('12:34');
+    setActiveTriggers((prev) =>
+      prev.includes('ch9_minseok_return') ? prev : [...prev, 'ch9_minseok_return']
+    );
+    setJournalEntries((prev) =>
+      prev.map((entry) =>
+        entry.id === 'j9' &&
+        !entry.body.includes(CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM)
+          ? {
+              ...entry,
+              body: `${entry.body}\n\n${CH9_JOURNAL_AFTER_MINSEOK_RETURN_ADDENDUM}`,
+            }
+          : entry
+      )
+    );
+  };
+
+  // Chapter 9 (14:00): Right after Sanghyeok finishes dropping Minseok off at home, transition to 14:00 and Wangho texts with positive DNA news
+  useEffect(() => {
+    if (
+      selectedChapter !== 9 ||
+      !ch9MinseokReturnSceneCompleted ||
+      ch9WanghoDnaDispatched ||
+      ch9MinseokReturnScenePhase ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      activeCall ||
+      ch9AfternoonFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch9AfternoonFadeTriggeredRef.current) return;
+      ch9AfternoonFadeTriggeredRef.current = true;
+      setCh9AfternoonFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        setActiveApp(null);
+        advancePhoneTime('14:00');
+        const wanghoAvatar = CHARACTER_ACCOUNTS.find((a) => a.id === 'wangho')?.avatarUrl;
+        const isViewingWangho =
+          activeAppRef.current === 'whatsapp' &&
+          activeChatIdRef.current === 'unknown';
+
+        setChats((prev) => {
+          const existing = prev.find((c) => c.id === 'unknown');
+          if (!existing) {
+            return [
+              {
+                id: 'unknown',
+                name: 'Han Wangho',
+                subtitle: 'Verified Contact · Protected Ally',
+                number: '+82 10-0000-0404',
+                avatarUrl: wanghoAvatar,
+                lastTime: '14:02',
+                unread: isViewingWangho ? 0 : CH9_WANGHO_DNA_OPENING.length,
+                messages: CH9_WANGHO_DNA_OPENING,
+                script: CH9_WANGHO_DNA_SCRIPT,
+                scriptIndex: 0,
+              },
+              ...prev,
+            ];
+          }
+          const existingIds = new Set(existing.messages.map((m) => m.id));
+          const appended = CH9_WANGHO_DNA_OPENING.filter(
+            (m) => !existingIds.has(m.id)
+          );
+          const updated: WhatsAppChat = {
+            ...existing,
+            name: 'Han Wangho',
+            subtitle: 'Verified Contact · Protected Ally',
+            avatarUrl: wanghoAvatar ?? existing.avatarUrl,
+            lastTime: '14:02',
+            unread: isViewingWangho
+              ? 0
+              : existing.unread + (appended.length || CH9_WANGHO_DNA_OPENING.length),
+            isTyping: false,
+            messages: [...existing.messages, ...appended],
+            script: CH9_WANGHO_DNA_SCRIPT,
+            scriptIndex: 0,
+          };
+          return [updated, ...prev.filter((c) => c.id !== 'unknown')];
+        });
+
+        setLockNotifications((prev) =>
+          prev.some((n) => n.id === CH9_WANGHO_DNA_NOTIFICATION.id)
+            ? prev
+            : [CH9_WANGHO_DNA_NOTIFICATION, ...prev]
+        );
+        setBannerNotifications((prev) =>
+          prev.some((n) => n.id === CH9_WANGHO_DNA_NOTIFICATION.id)
+            ? prev
+            : [CH9_WANGHO_DNA_NOTIFICATION, ...prev].slice(0, 2)
+        );
+        setCh9WanghoDnaDispatched(true);
+      }, 1600);
+
+      const revealTimer = setTimeout(() => {
+        setCh9AfternoonFadeTransition(false);
+      }, 2300);
+
+      ch9TimersRef.current.push(applyTimer, revealTimer);
+    }, 950);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch9MinseokReturnSceneCompleted,
+    ch9WanghoDnaDispatched,
+    ch9MinseokReturnScenePhase,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    activeCall,
+  ]);
+
+  // Clear Chapter 9 Wangho DNA notification when opening his chat
+  useEffect(() => {
+    if (
+      selectedChapter === 9 &&
+      ch9WanghoDnaDispatched &&
+      activeApp === 'whatsapp' &&
+      activeChatId === 'unknown'
+    ) {
+      setLockNotifications((prev) =>
+        prev.filter((n) => n.id !== CH9_WANGHO_DNA_NOTIFICATION.id)
+      );
+      setBannerNotifications((prev) =>
+        prev.filter((n) => n.id !== CH9_WANGHO_DNA_NOTIFICATION.id)
+      );
+    }
+  }, [selectedChapter, ch9WanghoDnaDispatched, activeApp, activeChatId]);
+
+  const ch9WanghoDnaCompleted = Boolean(
+    selectedChapter === 9 &&
+      ch9WanghoDnaDispatched &&
+      unknownChat &&
+      unknownChat.script?.[0]?.id === CH9_WANGHO_DNA_SCRIPT[0]?.id &&
+      !unknownChat.isTyping &&
+      (!unknownChat.script ||
+        (unknownChat.scriptIndex ?? 0) >= unknownChat.script.length)
+  );
+
+  useEffect(() => {
+    if (selectedChapter === 9 && ch9WanghoDnaCompleted) {
+      setActiveTriggers((prev) =>
+        prev.includes('ch9_wangho_dna') ? prev : [...prev, 'ch9_wangho_dna']
+      );
+      setJournalEntries((prev) =>
+        prev.map((entry) =>
+          entry.id === 'j9' &&
+          !entry.body.includes(CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM)
+            ? {
+                ...entry,
+                body: `${entry.body}\n\n${CH9_JOURNAL_AFTER_WANGHO_DNA_ADDENDUM}`,
+              }
+            : entry
+        )
+      );
+    }
+  }, [selectedChapter, ch9WanghoDnaCompleted]);
+
+  // Chapter 9 (22:00): After Wangho's 14:00 conversation wraps, fade to 22:00 and open Day 09 Journal with Sanghyeok writing his analysis
+  useEffect(() => {
+    if (
+      selectedChapter !== 9 ||
+      !ch9WanghoDnaCompleted ||
+      ch9NightJournalStarted ||
+      isLocked ||
+      searchOpen ||
+      controlCenterOpen ||
+      chapterTransition ||
+      ch9AfternoonFadeTransition ||
+      activeCall ||
+      ch9NightFadeTriggeredRef.current
+    ) {
+      return;
+    }
+
+    const waitTimer = setTimeout(() => {
+      if (ch9NightFadeTriggeredRef.current) return;
+      ch9NightFadeTriggeredRef.current = true;
+      setCh9NightFadeTransition(true);
+
+      const applyTimer = setTimeout(() => {
+        advancePhoneTime('22:00');
+        setActiveChatId(null);
+        setCh9NightJournalStarted(true);
+        setActiveApp('journal');
+      }, 1500);
+
+      const revealTimer = setTimeout(() => {
+        setCh9NightFadeTransition(false);
+      }, 2200);
+
+      ch9TimersRef.current.push(applyTimer, revealTimer);
+    }, 1600);
+
+    return () => clearTimeout(waitTimer);
+  }, [
+    selectedChapter,
+    ch9WanghoDnaCompleted,
+    ch9NightJournalStarted,
+    isLocked,
+    searchOpen,
+    controlCenterOpen,
+    chapterTransition,
+    ch9AfternoonFadeTransition,
+    activeCall,
+  ]);
+
+  const ch9NightJournalScript = useMemo<JournalScriptedIntro | null>(() => {
+    if (
+      selectedChapter !== 9 ||
+      !ch9NightJournalStarted ||
+      ch9NightJournalCompleted
+    ) {
+      return null;
+    }
+    const existingJ9 = journalEntries.find((e) => e.id === CH9_JOURNAL_ENTRY.id);
+    const baseBody = (existingJ9?.body ?? CH9_JOURNAL_ENTRY.body).trim();
+    return {
+      id: 'j9-night-update',
+      title: existingJ9?.title ?? CH9_JOURNAL_ENTRY.title,
+      date: existingJ9?.date ?? CH9_JOURNAL_ENTRY.date,
+      mood: 'Analytical · Guarded',
+      prefilledText: baseBody ? `${baseBody}\n\n` : '',
+      typedText: CH9_NIGHT_JOURNAL_UPDATE_TEXT,
+    };
+  }, [
+    selectedChapter,
+    ch9NightJournalStarted,
+    ch9NightJournalCompleted,
+    journalEntries,
+  ]);
+
+  const handleCompleteCh9NightJournal = (entry: JournalEntry) => {
+    if (selectedChapter !== 9 || ch9NightJournalCompleted) return;
+    setCh9NightJournalCompleted(true);
+    setActiveTriggers((prev) =>
+      prev.includes('ch9_wangho_house_journal')
+        ? prev
+        : [...prev, 'ch9_wangho_house_journal']
+    );
+    setJournalEntries((prev) => {
+      const hasJ9 = prev.some((e) => e.id === CH9_JOURNAL_ENTRY.id);
+      if (hasJ9) {
+        return prev.map((e) =>
+          e.id === CH9_JOURNAL_ENTRY.id
+            ? {
+                ...e,
+                mood: entry.mood,
+                body: entry.body,
+              }
+            : e
+        );
+      }
+      return [
+        {
+          ...entry,
+          id: CH9_JOURNAL_ENTRY.id,
+        },
+        ...prev,
+      ];
+    });
+  };
+
   const narrationMemos = useMemo<NarrationMemoItem[]>(() => {
     const list: NarrationMemoItem[] = [];
+    if (
+      (selectedChapter !== null && selectedChapter >= 10) ||
+      (selectedChapter === 9 && ch9MinseokReturnSceneCompleted)
+    ) {
+      list.push(CH9_MINSEOK_RETURN_NARRATION_MEMO);
+    }
     if (
       (selectedChapter !== null && selectedChapter >= 10) ||
       (selectedChapter === 9 && ch9LibrarySceneCompleted)
@@ -5762,6 +6100,7 @@ export default function App() {
     ch7HospitalSceneCompleted,
     ch8DormMoonSceneCompleted,
     ch9LibrarySceneCompleted,
+    ch9MinseokReturnSceneCompleted,
   ]);
 
   const minhyungChat = chats.find((c) => c.id === 'minhyung');
@@ -6129,8 +6468,29 @@ export default function App() {
           {
             id: 't9-inspect-minseok-phone',
             label:
-              "Inspect Minseok's unlocked phone in the car (check his WhatsApp chats with Han Jihoon & Kyu)",
-            completed: ch9MinseokCheckedJihoon && ch9MinseokCheckedKyu,
+              "Inspect Minseok's unlocked phone in the car (check his WhatsApp chats with Han Jihoon & Kyu, and his Photos gallery)",
+            completed:
+              ch9MinseokCheckedJihoon &&
+              ch9MinseokCheckedKyu &&
+              ch9MinseokCheckedGallery,
+          },
+          {
+            id: 't9-minseok-return',
+            label:
+              'Return to the Home Screen and put Minseok’s phone down before he gets back (12:34)',
+            completed: ch9MinseokReturnSceneCompleted,
+          },
+          {
+            id: 't9-wangho-dna',
+            label:
+              "Reply to Wangho's urgent message about Geumjae's DNA test result (14:00)",
+            completed: ch9WanghoDnaCompleted,
+          },
+          {
+            id: 't9-night-journal',
+            label:
+              "Log your observations from Wangho's house in the Day 09 Journal (22:00)",
+            completed: ch9NightJournalCompleted,
           },
         ];
 
@@ -6256,6 +6616,9 @@ export default function App() {
         next.add(app);
         return next;
       });
+    }
+    if (activePhoneOwner === 'minseok' && app === 'photos') {
+      setCh9MinseokCheckedGallery(true);
     }
     if (app === 'whatsapp') {
       if (activePhoneOwner === 'minseok') {
@@ -6546,7 +6909,8 @@ export default function App() {
               n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
               n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
               n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
-              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
+              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id &&
+              n.id !== CH9_WANGHO_DNA_NOTIFICATION.id
           )
         );
         setBannerNotifications((prev) =>
@@ -6556,7 +6920,8 @@ export default function App() {
               n.id !== CH5_UNKNOWN_BISTRO_NOTIFICATION.id &&
               n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
               n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
-              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
+              n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id &&
+              n.id !== CH9_WANGHO_DNA_NOTIFICATION.id
           )
         );
       }
@@ -6715,7 +7080,8 @@ export default function App() {
             n.id !== CH5_WANGHO_WOOJE_NOTIFICATION.id &&
             n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
             n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
-            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
+            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id &&
+            n.id !== CH9_WANGHO_DNA_NOTIFICATION.id
         )
       );
       setBannerNotifications((prev) =>
@@ -6726,7 +7092,8 @@ export default function App() {
             n.id !== CH5_WANGHO_WOOJE_NOTIFICATION.id &&
             n.id !== CH6_WANGHO_GEUMJAE_NOTIFICATION.id &&
             n.id !== CH7_WANGHO_URGENT_NOTIFICATION.id &&
-            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id
+            n.id !== CH7_WANGHO_NIGHT_NOTIFICATION.id &&
+            n.id !== CH9_WANGHO_DNA_NOTIFICATION.id
         )
       );
     }
@@ -7370,6 +7737,17 @@ export default function App() {
     setMinseokGameToast(null);
     setCh9MinseokCheckedJihoon(false);
     setCh9MinseokCheckedKyu(false);
+    setCh9MinseokCheckedGallery(false);
+    setCh9MinseokReturnScenePhase(null);
+    setCh9MinseokReturnSceneStep(0);
+    setCh9MinseokReturnSceneCompleted(false);
+    setCh9AfternoonFadeTransition(false);
+    setCh9WanghoDnaDispatched(false);
+    setCh9NightFadeTransition(false);
+    setCh9NightJournalStarted(false);
+    setCh9NightJournalCompleted(false);
+    ch9AfternoonFadeTriggeredRef.current = false;
+    ch9NightFadeTriggeredRef.current = false;
     setDirectMessages(
       chapterId >= 8
         ? [
@@ -7818,7 +8196,9 @@ export default function App() {
             ? "Minseok's Phone · Ch. 9"
             : `Lee S. · Ch. ${selectedChapter}`}
         </span>
-        {selectedChapter === 9 && ch9LibrarySceneCompleted && (
+        {selectedChapter === 9 &&
+          ch9LibrarySceneCompleted &&
+          !ch9MinseokReturnSceneCompleted && (
           <>
             <span className="h-3.5 w-px bg-white/15" />
             <button
@@ -7976,13 +8356,15 @@ export default function App() {
                   onOpenApp={handleOpenApp}
                   onOpenGame={(gameTitle) =>
                     setMinseokGameToast(
-                      `No time to play ${gameTitle}—Minseok will be back from the minimarket any second. Check his messages.`
+                      `No time to play ${gameTitle}—Minseok will be back from the minimarket any second. Check his messages and gallery.`
                     )
                   }
                   onOpenSearch={() => setSearchOpen(true)}
                 />
 
-                {selectedChapter === 9 && ch9LibrarySceneCompleted && (
+                {selectedChapter === 9 &&
+                  ch9LibrarySceneCompleted &&
+                  !ch9MinseokReturnSceneCompleted && (
                   <div className="pointer-events-none absolute right-0 bottom-[134px] left-0 z-20 flex justify-center sm:hidden">
                     <button
                       type="button"
@@ -8509,10 +8891,15 @@ export default function App() {
                     )}
                     {activeApp === 'camera' && (
                       <CameraApp
-                        latestPhoto={photos[0]}
-                        onCapturePhoto={(photo) =>
-                          setPhotos((prev) => [photo, ...prev])
+                        latestPhoto={
+                          activePhoneOwner === 'minseok'
+                            ? minseokPhotos[0]
+                            : photos[0]
                         }
+                        onCapturePhoto={(photo) => {
+                          if (activePhoneOwner === 'minseok') return;
+                          setPhotos((prev) => [photo, ...prev]);
+                        }}
                         onOpenCameraRoll={() => {
                           setPhotosInitialTab('camera');
                           handleOpenApp('photos');
@@ -8734,6 +9121,8 @@ export default function App() {
                             ? CH5_JOURNAL_SCRIPT
                             : selectedChapter === 8 && !ch8JournalCompleted
                             ? CH8_JOURNAL_SCRIPT
+                            : selectedChapter === 9 && ch9NightJournalStarted && !ch9NightJournalCompleted
+                            ? ch9NightJournalScript
                             : null
                         }
                         autoStartScripted={
@@ -8742,10 +9131,17 @@ export default function App() {
                             !chapterTransition) ||
                           (selectedChapter === 8 &&
                             !ch8JournalCompleted &&
+                            !chapterTransition) ||
+                          (selectedChapter === 9 &&
+                            ch9NightJournalStarted &&
+                            !ch9NightJournalCompleted &&
+                            !ch9NightFadeTransition &&
                             !chapterTransition)
                         }
                         onCompleteScriptedIntro={
-                          selectedChapter === 8
+                          selectedChapter === 9
+                            ? handleCompleteCh9NightJournal
+                            : selectedChapter === 8
                             ? handleCompleteCh8JournalIntro
                             : handleCompleteCh5JournalIntro
                         }
@@ -10184,6 +10580,54 @@ export default function App() {
             )}
           </AnimatePresence>
 
+          {/* Chapter 9 Fade-to-Black Transition -> 14:00 Back at Dorm 304 */}
+          <AnimatePresence>
+            {ch9AfternoonFadeTransition && (
+              <motion.div
+                key="ch9-afternoon-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Later That Afternoon
+                </span>
+                <p className="mt-3 text-[24px] font-bold tracking-tight text-white tabular-nums">
+                  14:00
+                </p>
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Back at Dorm 304...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 9 Fade-to-Black Transition -> 22:00 After Wangho's House */}
+          <AnimatePresence>
+            {ch9NightFadeTransition && (
+              <motion.div
+                key="ch9-night-fade-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-0 z-[59] flex flex-col items-center justify-center bg-black px-8 text-center"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.26em] text-zinc-500 uppercase">
+                  Eight Hours Later
+                </span>
+                <p className="mt-3 text-[24px] font-bold tracking-tight text-white tabular-nums">
+                  22:00
+                </p>
+                <p className="mt-2 max-w-[250px] text-[13px] leading-relaxed text-zinc-400">
+                  Back at Dorm 304 after leaving Wangho&apos;s place...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Sanghyeok Inner Thought Popup — Chapter 7 Suspicion About Wooje at the Hospital */}
           <AnimatePresence>
             {ch7WoojeThoughtOpen && !isLocked && !chapterTransition && (
@@ -10828,6 +11272,167 @@ export default function App() {
                     </div>
                   </>
                 )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Chapter 9 Popup — Minseok is coming back after inspecting his chats & gallery */}
+          <AnimatePresence>
+            {selectedChapter === 9 &&
+              ch9LibrarySceneCompleted &&
+              activePhoneOwner === 'minseok' &&
+              !isLocked &&
+              !activeApp &&
+              !searchOpen &&
+              !controlCenterOpen &&
+              !chapterTransition &&
+              !ch9MinseokReturnScenePhase &&
+              !ch9MinseokReturnSceneCompleted &&
+              ch9MinseokCheckedJihoon &&
+              ch9MinseokCheckedKyu &&
+              ch9MinseokCheckedGallery && (
+                <motion.div
+                  key="ch9-minseok-coming-back-popup"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  className="absolute inset-0 z-[57] flex items-center justify-center bg-black/65 px-5 backdrop-blur-sm"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 8 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full max-w-[300px] overflow-hidden rounded-[22px] border border-amber-300/25 bg-[#15171e]/98 text-center shadow-[0_24px_60px_rgba(0,0,0,0.88)]"
+                  >
+                    <div className="px-5 pt-5 pb-4">
+                      <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-amber-400/15 text-amber-300">
+                        <AlertTriangle className="h-5 w-5" />
+                      </div>
+                      <p className="text-[16px] font-semibold text-white">
+                        Minseok is coming back...
+                      </p>
+                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-zinc-400">
+                        He&apos;s stepping out of the minimarket with a plastic bag in hand.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMinseokGameToast(null);
+                        setCh9MinseokReturnSceneStep(0);
+                        setCh9MinseokReturnScenePhase('subtitles');
+                      }}
+                      className="flex min-h-[46px] w-full items-center justify-center gap-2 border-t border-white/10 bg-amber-400/18 px-4 text-[13.5px] font-semibold text-amber-200 transition-colors hover:bg-amber-400/28 hover:text-white"
+                    >
+                      <Smartphone className="h-4 w-4 shrink-0" />
+                      <span>Put the phone down</span>
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+          </AnimatePresence>
+
+          {/* Chapter 9 Black-Screen Narration Overlay — Putting Phone Down & Minseok Outside His Building */}
+          <AnimatePresence>
+            {ch9MinseokReturnScenePhase && (
+              <motion.div
+                key="ch9-minseok-return-scene-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: 'easeInOut' }}
+                onClick={() => {
+                  if (
+                    ch9MinseokReturnSceneStep <
+                    CH9_MINSEOK_RETURN_SUBTITLES.length - 1
+                  ) {
+                    setCh9MinseokReturnSceneStep((prev) => prev + 1);
+                  } else {
+                    handleFinishCh9MinseokReturnScene();
+                  }
+                }}
+                className="absolute inset-0 z-[59] flex cursor-pointer flex-col justify-between bg-black px-7 pt-14 pb-11 text-center select-none"
+              >
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span className="font-mono tracking-[0.18em] uppercase tabular-nums">
+                    12:34 · {ch9MinseokReturnSceneStep + 1} /{' '}
+                    {CH9_MINSEOK_RETURN_SUBTITLES.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleFinishCh9MinseokReturnScene();
+                    }}
+                    className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    Skip
+                  </button>
+                </div>
+
+                <AnimatePresence mode="wait">
+                  {(() => {
+                    const beat =
+                      CH9_MINSEOK_RETURN_SUBTITLES[ch9MinseokReturnSceneStep];
+                    if (!beat) return null;
+                    return (
+                      <motion.div
+                        key={beat.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.35, ease: 'easeOut' }}
+                        className="my-auto flex flex-col items-center px-1"
+                      >
+                        {beat.kind === 'dialogue' && beat.speaker && (
+                          <span
+                            className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
+                              beat.speaker.startsWith('Lee Sanghyeok')
+                                ? 'text-sky-400'
+                                : 'text-amber-300'
+                            }`}
+                          >
+                            {beat.speaker}
+                          </span>
+                        )}
+                        <p
+                          className={`max-w-[300px] text-[14.5px] leading-[1.7] ${
+                            beat.kind === 'narration'
+                              ? 'font-normal text-zinc-300 italic'
+                              : 'font-medium text-white'
+                          }`}
+                        >
+                          {beat.text}
+                        </p>
+                      </motion.div>
+                    );
+                  })()}
+                </AnimatePresence>
+
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-1">
+                    {CH9_MINSEOK_RETURN_SUBTITLES.map((item, idx) => (
+                      <span
+                        key={item.id}
+                        className={`h-1 rounded-full transition-all ${
+                          idx === ch9MinseokReturnSceneStep
+                            ? 'w-4 bg-white/80'
+                            : idx < ch9MinseokReturnSceneStep
+                            ? 'w-1 bg-white/35'
+                            : 'w-1 bg-white/15'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+                    {ch9MinseokReturnSceneStep <
+                    CH9_MINSEOK_RETURN_SUBTITLES.length - 1
+                      ? 'Tap anywhere to continue'
+                      : 'Tap anywhere to finish'}
+                  </span>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

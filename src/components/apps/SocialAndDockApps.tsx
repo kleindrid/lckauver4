@@ -101,6 +101,7 @@ const X_FOLLOWING_IDS = new Set([
   'soyeon',
   'mina',
   'chaewon',
+  'jinseong',
 ]);
 
 export const XApp: React.FC<{

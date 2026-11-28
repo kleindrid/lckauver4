@@ -24,6 +24,7 @@ const MINSEOK_EXCLUDED_APPS = new Set<AppId>([
 
 const ALL_APPS: { id: AppId; label: string }[] = [
   { id: 'photos', label: 'Photos' },
+  { id: 'camera', label: 'Camera' },
   { id: 'mail', label: 'Mail' },
   { id: 'notes', label: 'Notes' },
   { id: 'maps', label: 'Maps' },

@@ -1,0 +1,30 @@
+id: jinseong
+name: Park Jinseong
+age: 28
+role: Student · Dorm 303 (Next to Dorm 304)
+residence: Dorm 303
+attendedParty: true
+status: alive
+alibi: Attended Dohyeon's villa party as a friend of Kwanghee, Siwoo, and Dohyeon. Witnesses and villa staff confirm he stayed quiet in a corner by himself for virtually the entire party before walking back to Dorm 303.
+interrogationSummary: Brought in during the AllStar band arson-homicide investigation after officers flagged a pattern of X activity showing an intense fixation on AllStar—repeatedly complaining about their excessive rehearsal noise and posting that he hated the band so much he would set them on fire if he could. Jinseong openly confessed he tweeted it, adding flatly that if he were actually going to burn or kill someone, he sure wouldn't put on a bunny suit to do it. Maintained the same blunt, unbothered demeanor when questioned about Dohyeon's party.
+detectiveNotes: 28-year-old university student living right next door to Lee Sanghyeok in Dorm 303. Other students describe him as strange and aloof, though not a bad person. Very close to Kwanghee, Dohyeon, and especially Son Siwoo—the two are constantly seen together around campus. His X timeline reflects an outspoken obsession with hating the AllStar band's noise, though he stayed completely quiet in a corner throughout Dohyeon's party. Keep on peripheral watch given his proximity to Dorm 304 and Siwoo.
+
+---
+chapter: 4
+trigger: ch4_hyunjun_clue
+time: Oct 25 · 09:05
+title: Dorm 303 Neighbor & Siwoo Sighting
+text: Cross-checks confirm Park Jinseong and Son Siwoo are nearly inseparable around off-campus spots and Dorm 303's alley. Despite sharing a hallway wall with Dorm 304, Jinseong rarely interacts with Hyunjun or Moon and keeps his headphones on around the dorm.
+
+---
+chapter: 7
+trigger: ch7_minseok_statement
+time: Oct 27 · 10:20
+title: Reaction to Kwanghee's Disappearance
+text: Campus witnesses spotted Jinseong sitting alone on the steps outside Dorm 303 for hours after word spread that Kwanghee was missing. Declined to speak to reporters, though he checked in repeatedly with Siwoo.
+
+---
+chapter: 8
+time: Oct 28 · 13:10
+title: Dorm 303 Adjacent Hallway Check
+text: Following Moon Hyeonjun's precinct report about an unfamiliar red car outside Dorm 304, patrol logs note Park Jinseong was inside Dorm 303 wearing headphones and saw no vehicle near the side entrance.

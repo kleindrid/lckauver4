@@ -74,14 +74,14 @@ export const ChapterSelectScreen: React.FC<ChapterSelectScreenProps> = ({
                 </span>
               </div>
 
-              <h2 className="mt-2 text-[18px] font-bold tracking-tight text-white">
+              <h2 className="font-special-elite mt-2 text-[18px] tracking-tight text-white">
                 {chapter.title}
               </h2>
               <p className="mt-0.5 text-[12.5px] font-medium text-zinc-400">
                 {chapter.subtitle}
               </p>
 
-              <p className="mt-2.5 text-[13px] leading-relaxed text-zinc-300">
+              <p className="font-special-elite mt-2.5 text-[13px] leading-relaxed text-zinc-300">
                 {chapter.summary}
               </p>
 

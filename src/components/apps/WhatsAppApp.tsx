@@ -27,6 +27,7 @@ interface WhatsAppAppProps {
   onOpenMaps: () => void;
   onOpenDossiers?: () => void;
   onOpenArticleLink?: (articleId: string) => void;
+  readOnly?: boolean;
 }
 
 const GROUP_SENDER_COLORS: Record<string, string> = {
@@ -82,6 +83,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
   onOpenMaps,
   onOpenDossiers,
   onOpenArticleLink,
+  readOnly = false,
 }) => {
   const [draft, setDraft] = useState('');
   const [isAutoTyping, setIsAutoTyping] = useState(false);
@@ -330,14 +332,16 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
               <span>Skip</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => onStartCall(activeChat.name, activeChat.number)}
-            aria-label={`Call ${activeChat.name}`}
-            className="flex h-9 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#1d272d] text-white/90 transition-colors hover:bg-[#27343c]"
-          >
-            <Phone className="h-4 w-4" />
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={() => onStartCall(activeChat.name, activeChat.number)}
+              aria-label={`Call ${activeChat.name}`}
+              className="flex h-9 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#1d272d] text-white/90 transition-colors hover:bg-[#27343c]"
+            >
+              <Phone className="h-4 w-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -401,6 +405,15 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-blue-300" />
                     </button>
+                  )}
+                  {msg.imageUrl && (
+                    <div className="mb-1.5 overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                      <img
+                        src={msg.imageUrl}
+                        alt={msg.senderName ?? 'Photo attachment'}
+                        className="max-h-[240px] w-full object-cover"
+                      />
+                    </div>
                   )}
                   {msg.articleAttachment && (
                     <button
@@ -494,7 +507,7 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
         <div ref={endRef} />
       </div>
 
-      {showAttachMenu && (
+      {!readOnly && showAttachMenu && (
         <div className="flex items-center gap-2 border-t border-white/10 bg-[#111b21] px-4 py-2.5">
           <button
             type="button"
@@ -510,59 +523,65 @@ export const WhatsAppApp: React.FC<WhatsAppAppProps> = ({
         </div>
       )}
 
-      {/* Bottom Responsive Input Bar */}
-      <div className="flex items-end gap-2 bg-[#111b21] px-2.5 pt-2 pb-1">
-        <button
-          type="button"
-          onClick={() => setShowAttachMenu((v) => !v)}
-          aria-label="Attach"
-          className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1d272d] text-zinc-300 hover:text-white"
-        >
-          <Plus className="h-5 w-5" />
-        </button>
-
-        <div className="flex flex-1 items-center rounded-[20px] bg-[#202c33] px-3.5 py-2">
-          <textarea
-            ref={textareaRef}
-            rows={1}
-            value={draft}
-            readOnly={isAutoTyping}
-            onChange={(e) => {
-              if (!isAutoTyping) setDraft(e.target.value);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSend();
-              }
-            }}
-            placeholder="Message"
-            className="no-scrollbar max-h-[128px] w-full resize-none overflow-y-auto bg-transparent text-[14px] leading-[1.35] text-white outline-none placeholder:text-zinc-400"
-          />
+      {/* Bottom Responsive Input Bar or Read-Only Notice */}
+      {readOnly ? (
+        <div className="flex items-center justify-center border-t border-white/10 bg-[#111b21] px-4 py-2.5 text-[11.5px] font-medium text-zinc-400">
+          Viewing Minseok&apos;s WhatsApp · Read only
         </div>
-
-        {draft.trim() ? (
-          <motion.button
-            type="button"
-            onClick={handleSend}
-            animate={{ scale: isPressingSend ? 0.84 : 1 }}
-            transition={{ duration: 0.12 }}
-            aria-label="Send message"
-            className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00a884] text-[#0b141a]"
-          >
-            <Send className="h-4 w-4" />
-          </motion.button>
-        ) : (
+      ) : (
+        <div className="flex items-end gap-2 bg-[#111b21] px-2.5 pt-2 pb-1">
           <button
             type="button"
             onClick={() => setShowAttachMenu((v) => !v)}
-            aria-label="Camera"
+            aria-label="Attach"
             className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1d272d] text-zinc-300 hover:text-white"
           >
-            <Camera className="h-4 w-4" />
+            <Plus className="h-5 w-5" />
           </button>
-        )}
-      </div>
+
+          <div className="flex flex-1 items-center rounded-[20px] bg-[#202c33] px-3.5 py-2">
+            <textarea
+              ref={textareaRef}
+              rows={1}
+              value={draft}
+              readOnly={isAutoTyping}
+              onChange={(e) => {
+                if (!isAutoTyping) setDraft(e.target.value);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+              placeholder="Message"
+              className="no-scrollbar max-h-[128px] w-full resize-none overflow-y-auto bg-transparent text-[14px] leading-[1.35] text-white outline-none placeholder:text-zinc-400"
+            />
+          </div>
+
+          {draft.trim() ? (
+            <motion.button
+              type="button"
+              onClick={handleSend}
+              animate={{ scale: isPressingSend ? 0.84 : 1 }}
+              transition={{ duration: 0.12 }}
+              aria-label="Send message"
+              className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00a884] text-[#0b141a]"
+            >
+              <Send className="h-4 w-4" />
+            </motion.button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowAttachMenu((v) => !v)}
+              aria-label="Camera"
+              className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1d272d] text-zinc-300 hover:text-white"
+            >
+              <Camera className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

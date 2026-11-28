@@ -75,6 +75,31 @@ export const Wallpaper: React.FC<WallpaperProps> = ({ wallpaper, blurred = false
     );
   }
 
+  if (wallpaper === 'minseok-pastel') {
+    return (
+      <div
+        className={`absolute inset-0 overflow-hidden bg-[#f4f1ea] transition-all duration-300 ${
+          blurred ? 'scale-105 blur-xl' : ''
+        }`}
+      >
+        <img
+          src={resolveAssetUrl(
+            '/assets/aistudio/f7e49e2cd85a9a006f94bc771d3a5fcc_57d75b26.jpg'
+          )}
+          alt="Minseok Wallpaper"
+          className="h-full w-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 24%, rgba(255,255,255,0.16) 100%)',
+          }}
+        />
+      </div>
+    );
+  }
+
   // Default: exact match to Screenshots 1 & 2 (deep navy-indigo base, big lavender-purple S-curve, sky-blue lower-right wave)
   return (
     <div

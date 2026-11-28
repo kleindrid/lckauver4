@@ -4,8 +4,8 @@ Chapter: 1, 2, 3, 4, 5, 6
 Badge: GGU
 Community: university
 Time: 20h
-Likes: 45
-Reposts: 4
+Likes: 5
+Reposts: 2
 Image: none
 Text: Developing 35mm rolls in the university darkroom before they close the annex early. Campus feels completely different after dark lately.
 
@@ -13,8 +13,8 @@ Text: Developing 35mm rolls in the university darkroom before they close the ann
 Chapter: 3, 4, 5, 6
 Badge: FLATS-A
 Time: 6h
-Likes: 81
-Reposts: 15
+Likes: 5
+Reposts: 3
 Image: none
 Text: Looking back at the Polaroids I took by the villa coat rack last night—it's eerie realizing how many people slipped out the back without saying bye.
 
@@ -23,8 +23,8 @@ Chapter: 6
 Badge: GGU
 Community: university
 Time: 19m
-Likes: 67
-Reposts: 11
+Likes: 5
+Reposts: 3
 Image: none
 Text: Morning fog over the university quad and three patrol officers outside Campus Flats A, B, and C. Please reply to your roommates when you get to class.
 
@@ -33,10 +33,33 @@ Chapter: 1, 2, 3, 4, 5, 6
 Badge: GGU
 Community: university
 Time: 5d
-Likes: 9
+Likes: 5
 Reposts: 1
 Image: none
 Text: Shot two whole rolls of 35mm film along the river trail before sunset. Darkroom night tonight.
 Comments:
 chaewon | Baek Chaewon | @chaewon_film | 5d | Save me a drying clip!
 
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Badge: FLATS-A
+Time: 11d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Found a box of forgotten disposable cameras at the thrift shop near Old District. Half of them still have 8 exposures left.
+Comments:
+mina | Song Mina | @mina_arch | 11d | Wait that's so cool, bring one to our next courtyard picnic!
+soyeon | Kang Soyeon | @soyeon_art | 11d | Dibs on taking candid shots of everyone studying!
+
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Badge: GGU
+Community: university
+Time: 20d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Golden hour hitting the old brick facade of Humanities Hall actually made my 4 PM lab bearable today.
+Comments:
+chaewon | Baek Chaewon | @chaewon_film | 20d | Send me the contact sheet once you scan them!!

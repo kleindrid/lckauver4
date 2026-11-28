@@ -20,3 +20,8 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+.font-special-elite {
+  font-family: "Special Elite", "Courier New", monospace;
+}
+

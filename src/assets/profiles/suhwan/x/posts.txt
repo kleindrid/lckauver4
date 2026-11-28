@@ -3,46 +3,73 @@
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
 Chapter: 8
-Time: 13m
-Likes: 37
-Reposts: 5
+Time: 2m
+Likes: 1
+Reposts: 0
 Image: none
-Text: sirens nonstop behind campus all morning and now that livestream clip is all over every group chat. genuinely feels like the killer doesn't even care who sees him anymore... stay safe everyone.
+Text: or maybe i do know why ... lol
+
+---
+
+Chapter: 8
+Time: 5m
+Likes: 2
+Reposts: 0
+Image: none
+Text: imagine coming home and seeing the two people you love most crying and not knowing why
+
+---
+
+Chapter: 8
+Time: 8m
+Likes: 1
+Reposts: 0
+Image: none
+Text: oh god what did i do lollll
+
+---
+
+Chapter: 8
+Time: 13m
+Likes: 5
+Reposts: 2
+Image: none
+Text: genuinely feels like the killer doesn't even care who sees him anymore... stay safe everyone.
 
 ---
 Chapter: 7
 Time: 18m
-Likes: 11
-Reposts: 2
+Likes: 5
+Reposts: 1
 Image: none
-Text: why is everyone around here acting so weird lately?? nobody looks anyone in the eye anymore and every time I walk into a room people suddenly stop talking. it's seriously creeping me out.
+Text: why is everyone around here acting so weird lately?? it's seriously creeping me out.
 
 ---
 
 Chapter: 7
 Time: 49m
-Likes: 14
-Reposts: 3
+Likes: 1
+Reposts: 1
 Image: none
 Text: checked my bank balance again and I'm honestly struggling so bad with money right now. rent, groceries, grandma's meds... feels like I'm cornered and I might actually do something crazy if something doesn't give soon.
 Comments:
-jihoon | Jihoon | @jihoonjjjj | 34m | delete this before people start talking, text me if you need anything
+jihoon | Jihoon | @jihoonjjjj | 34m | text me if you need anything
 
 ---
 
 Chapter: 7
 Time: 2h
-Likes: 9
+Likes: 5
 Reposts: 1
 Image: none
-Text: heard Jaehyuk pacing the hallway at 3 AM muttering to himself again. even the cashier down the street stared right through me this morning. everyone in this town is acting like they're hiding something.
+Text: everyone in this town is acting like they're hiding something.
 
 ---
 
 Chapter: 6, 7
 Time: 1d
-Likes: 7
-Reposts: 0
+Likes: 5
+Reposts: 1
 Image: none
 Text: people think being dead broke just means skipping meals, not sitting awake at 4 AM thinking crazy thoughts you wouldn't normally even consider.
 
@@ -50,7 +77,7 @@ Text: people think being dead broke just means skipping meals, not sitting awake
 
 Chapter: 1, 2, 3
 Time: 6h
-Likes: 51
+Likes: 2
 Reposts: 3
 Image: none
 Text: Nobody is allowed near the porch today. 
@@ -59,8 +86,8 @@ Text: Nobody is allowed near the porch today.
 
 Chapter: 4, 5, 6
 Time: 22m
-Likes: 62
-Reposts: 9
+Likes: 2
+Reposts: 1
 Image: none
 Text: The police chief who questioned everyone yesterday is gone too... 
 
@@ -68,7 +95,7 @@ Text: The police chief who questioned everyone yesterday is gone too...
 
 Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 3d
-Likes: 6
+Likes: 5
 Reposts: 0
 Image: none
 Text: finished reading by the window before anyone else woke up. quieter that way.
@@ -95,6 +122,8 @@ Likes: 4
 Reposts: 0
 Image: none
 Text: rain.
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 9d | poetic as always
 
 ---
 
@@ -104,6 +133,8 @@ Likes: 3
 Reposts: 0
 Image: none
 Text: queued support twice, lost both in 18 minutes. logging off.
+Comments:
+wooje | Wooje | @wooje_z | 295d | duo with me later hyung!!
 
 ---
 
@@ -129,7 +160,7 @@ Text: finally cleared the raid boss on solo queue without anyone typing in all c
 
 Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 314d
-Likes: 6
+Likes: 5
 Reposts: 0
 Image: none
 Text: 3 AM aram until the server lags out.
@@ -149,7 +180,7 @@ Text: patch 14.3 ruined my main's scaling. switching back to single-player rpgs 
 
 Chapter: 1, 2, 3, 4, 5, 6, 7
 Time: 320d
-Likes: 7
+Likes: 5
 Reposts: 1
 Image: none
 Text: just found out I was registered way later because my grandma LOST my birth certificate??? no bro how does that even happen
@@ -202,6 +233,5 @@ Likes: 2
 Reposts: 0
 Image: none
 Text: new headset arrived. at least now I can hear footsteps before getting flanked.
-
-
-
+Comments:
+jihoon | Jihoon | @jihoonjjjj | 348d | nice, no more excuses when you miss pings now

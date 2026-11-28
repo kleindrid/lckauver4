@@ -5,7 +5,7 @@ title: Day 4 — Precinct Chief Assassinated
 updatedAt: Oct 25 · 08:30
 body: URGENT CASE FILE — GYEONG-GWAN
 - Chief Lieutenant and his wife were murdered inside their home before dawn today.
-- Every electronic device inside the residence (laptops, backup drives, phones, and the party video footage Dohyeon handed over last night) was systematically smashed and destroyed.
+- Every electronic device inside the residence (laptops, backup drives, Minhyung's still-locked phone recovered by police at the crime scene, and Minhyung's camera—left inside the house when he stepped out—along with other recordings Dohyeon handed over with a possible passcode) was systematically smashed before anyone gained access to the phone's videos.
 - My primary police contact is gone. Maintaining Dorm 304 cover until I locate surviving evidence.
 
 ---

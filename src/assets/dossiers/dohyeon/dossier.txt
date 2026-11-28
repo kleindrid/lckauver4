@@ -18,8 +18,8 @@ text: Rear garden gate leading into the wooded slope was found unlatched by crim
 ---
 chapter: 4
 time: Oct 25 · 08:30
-title: Submitted Party Footage Destroyed
-text: Delivered raw party video files and Lee Minhyung's phone to the Chief Lieutenant on Oct 24 night. All handed-over devices and drives were smashed during the pre-dawn attack at the lieutenant's home.
+title: Camera & Possible Phone Passcode Handed Over (Destroyed)
+text: Came to the precinct on Oct 24 night to hand over Lee Minhyung's camera—which had stayed behind with him inside the house when Minhyung stepped out—along with other party recordings, and suggested what the passcode might be for Minhyung's locked phone recovered by police at the crime scene. All devices taken home by the Chief Lieutenant (including the camera and the still-locked phone) were smashed before dawn, leaving nobody with real access to the videos on Minhyung's phone.
 
 ---
 chapter: 6

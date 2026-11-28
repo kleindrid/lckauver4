@@ -41,7 +41,7 @@ text: Sorry for taking so long to reply, I just got back to my place. That was W
 sender: me
 time: 23:11
 initial: true
-text: Just keep your guard up around him, Wangho. Even someone close can notice more than you think.
+text: Wangho? You just told me to suspect anyone without past family links, do you even know where he comes from?
 
 ---
 sender: them

@@ -1,16 +1,26 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Search, X } from 'lucide-react';
-import { AppId, NoteItem, WhatsAppChat } from '../types/phone';
+import { AppId, NoteItem, PhoneOwner, WhatsAppChat } from '../types/phone';
 import { AppIcon } from './AppIcons';
 
 interface SpotlightSearchProps {
+  phoneOwner?: PhoneOwner;
   notes: NoteItem[];
   chats: WhatsAppChat[];
   dossiersUnlocked?: boolean;
   onClose: () => void;
   onOpenApp: (app: AppId) => void;
 }
+
+const MINSEOK_EXCLUDED_APPS = new Set<AppId>([
+  'clock',
+  'mail',
+  'journal',
+  'dossiers',
+  'recorder',
+  'narrations',
+]);
 
 const ALL_APPS: { id: AppId; label: string }[] = [
   { id: 'photos', label: 'Photos' },
@@ -30,6 +40,7 @@ const ALL_APPS: { id: AppId; label: string }[] = [
 ];
 
 export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
+  phoneOwner = 'sanghyeok',
   notes,
   chats,
   dossiersUnlocked = false,
@@ -39,9 +50,12 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
-  const visibleApps = ALL_APPS.filter(
-    (a) => a.id !== 'dossiers' || dossiersUnlocked
-  );
+  const visibleApps = ALL_APPS.filter((a) => {
+    if (phoneOwner === 'minseok' && MINSEOK_EXCLUDED_APPS.has(a.id)) {
+      return false;
+    }
+    return a.id !== 'dossiers' || dossiersUnlocked;
+  });
   const matchedApps = visibleApps.filter((a) => !q || a.label.toLowerCase().includes(q));
   const matchedNotes = q
     ? notes.filter(
@@ -70,7 +84,11 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search apps, notes, Lieutenant..."
+            placeholder={
+              phoneOwner === 'minseok'
+                ? "Search Minseok's apps, notes, chats..."
+                : 'Search apps, notes, Lieutenant...'
+            }
             className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-zinc-500"
           />
           {query && (

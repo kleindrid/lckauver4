@@ -76,7 +76,7 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({ memos }) => {
             >
               {beat.kind === 'dialogue' && beat.speaker && (
                 <span
-                  className={`mb-3 text-[11px] font-semibold tracking-[0.2em] uppercase ${
+                  className={`font-special-elite mb-3 text-[12px] tracking-[0.16em] uppercase ${
                     beat.speaker.startsWith('Lee Sanghyeok')
                       ? 'text-sky-400'
                       : 'text-amber-300'
@@ -177,12 +177,12 @@ export const NarrationsApp: React.FC<NarrationsAppProps> = ({ memos }) => {
               >
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <span
-                    className={`text-[10.5px] font-semibold tracking-[0.14em] uppercase ${
+                    className={`text-[10.5px] tracking-[0.14em] uppercase ${
                       beat.kind === 'dialogue'
                         ? beat.speaker?.startsWith('Lee Sanghyeok')
-                          ? 'text-sky-400'
-                          : 'text-amber-300'
-                        : 'text-indigo-300/80'
+                          ? 'font-special-elite text-[11.5px] text-sky-400'
+                          : 'font-special-elite text-[11.5px] text-amber-300'
+                        : 'font-semibold text-indigo-300/80'
                     }`}
                   >
                     {beat.kind === 'dialogue' && beat.speaker

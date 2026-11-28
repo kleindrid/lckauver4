@@ -627,6 +627,8 @@ const CHAT_KNOWN_KEYS = new Set([
   'article_source',
   'articleurl',
   'article_url',
+  'image',
+  'imagem',
 ]);
 
 function parseChatBlocks(rawText: string): Record<string, string>[] {
@@ -754,6 +756,14 @@ export function loadChatsForChapter(
           }
         : undefined;
 
+      const rawImage = (fields.image ?? fields.imagem ?? '').trim();
+      const imageUrl =
+        rawImage &&
+        rawImage.toLowerCase() !== 'none' &&
+        rawImage.toLowerCase() !== 'nenhuma'
+          ? resolveAssetUrl(rawImage)
+          : undefined;
+
       if (isInitial) {
         initialMessages.push({
           id: `${fileKey}-${id}-init-${idx + 1}`,
@@ -762,6 +772,7 @@ export function loadChatsForChapter(
           text,
           time,
           read: sender === 'me' ? true : undefined,
+          ...(imageUrl ? { imageUrl } : {}),
           ...(articleAttachment ? { articleAttachment } : {}),
         });
       } else {
@@ -775,6 +786,7 @@ export function loadChatsForChapter(
           text,
           time,
           delayMs: rawDelay,
+          ...(imageUrl ? { imageUrl } : {}),
           ...(articleAttachment ? { articleAttachment } : {}),
         });
       }

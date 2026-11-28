@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -106,6 +106,8 @@ const X_FOLLOWING_IDS = new Set([
 export const XApp: React.FC<{
   posts: SocialPost[];
   dmThreads?: DirectMessageThread[];
+  activeUserAccountId?: string;
+  readOnly?: boolean;
   onToggleLike: (id: string) => void;
   onToggleRepost: (id: string) => void;
   onToggleBookmark?: (id: string) => void;
@@ -117,6 +119,8 @@ export const XApp: React.FC<{
 }> = ({
   posts,
   dmThreads = [],
+  activeUserAccountId = 'sanghyeok',
+  readOnly = false,
   onToggleLike,
   onToggleRepost,
   onToggleBookmark,
@@ -142,6 +146,30 @@ export const XApp: React.FC<{
   const [notificationsRead, setNotificationsRead] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const dmScrollRef = useRef<HTMLDivElement>(null);
+
+  const selfAccount = useMemo(
+    () =>
+      CHARACTER_ACCOUNTS.find((a) => a.id === activeUserAccountId) ??
+      SANGHYEOK_ACCOUNT,
+    [activeUserAccountId]
+  );
+  const sortedAccounts = useMemo(
+    () =>
+      [...CHARACTER_ACCOUNTS].sort((a, b) => {
+        if (a.id === activeUserAccountId) return -1;
+        if (b.id === activeUserAccountId) return 1;
+        return 0;
+      }),
+    [activeUserAccountId]
+  );
+
+  useEffect(() => {
+    setSelectedAccountId(null);
+    setSelectedPostId(null);
+    setActiveDmAccountId(null);
+    setComposeOpen(false);
+    setNavTab('home');
+  }, [activeUserAccountId]);
 
   const selectedAccount =
     CHARACTER_ACCOUNTS.find((a) => a.id === selectedAccountId) ?? null;
@@ -538,25 +566,31 @@ export const XApp: React.FC<{
         </div>
 
         <div className="border-t border-zinc-100 bg-white px-3 pt-2.5 pb-1">
-          <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
-            <input
-              value={commentDraft}
-              onChange={(e) => setCommentDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') sendReply();
-              }}
-              placeholder="Post your reply"
-              className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
-            />
-            <button
-              type="button"
-              onClick={sendReply}
-              disabled={!commentDraft.trim()}
-              className="rounded-full bg-[#1d9bf0] px-3 py-1 text-[12px] font-bold text-white disabled:opacity-40"
-            >
-              Reply
-            </button>
-          </div>
+          {readOnly ? (
+            <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-center text-[12.5px] text-zinc-400">
+              Read-only on {selfAccount?.name ?? 'this'}&apos;s phone
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
+              <input
+                value={commentDraft}
+                onChange={(e) => setCommentDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') sendReply();
+                }}
+                placeholder="Post your reply"
+                className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
+              />
+              <button
+                type="button"
+                onClick={sendReply}
+                disabled={!commentDraft.trim()}
+                className="rounded-full bg-[#1d9bf0] px-3 py-1 text-[12px] font-bold text-white disabled:opacity-40"
+              >
+                Reply
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -565,7 +599,7 @@ export const XApp: React.FC<{
   /* ---- PROFILE VIEW ---- */
   if (selectedAccount) {
     const accountPosts = posts.filter((p) => p.accountId === selectedAccount.id);
-    const isSelf = selectedAccount.id === 'sanghyeok';
+    const isSelf = selectedAccount.id === activeUserAccountId;
     return (
       <div className="flex h-full flex-col bg-white pt-[90px] pb-6 text-[#0f1419]">
         <div className="flex items-center justify-between border-b border-zinc-100 px-3 pb-3">
@@ -752,7 +786,8 @@ export const XApp: React.FC<{
                 Say hello to {activeDmAccount.name}
               </p>
               <p className="mt-1 text-[12px] text-[#536471]">
-                Direct messages on X are private between {activeDmAccount.xHandle} and @sanghyeok_lee.
+                Direct messages on X are private between {activeDmAccount.xHandle} and{' '}
+                {selfAccount?.xHandle ?? '@sanghyeok_lee'}.
               </p>
             </div>
           ) : (
@@ -779,26 +814,32 @@ export const XApp: React.FC<{
         </div>
 
         <div className="border-t border-zinc-100 px-3 pt-2.5 pb-1">
-          <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
-            <input
-              value={dmDraft}
-              onChange={(e) => setDmDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') sendCurrentDm();
-              }}
-              placeholder={`Message ${activeDmAccount.name}...`}
-              className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
-            />
-            <button
-              type="button"
-              onClick={sendCurrentDm}
-              disabled={!dmDraft.trim()}
-              aria-label="Send direct message"
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1d9bf0] text-white disabled:opacity-40"
-            >
-              <Send className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          {readOnly ? (
+            <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-center text-[12.5px] text-zinc-400">
+              Read-only on {selfAccount?.name ?? 'this'}&apos;s phone
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
+              <input
+                value={dmDraft}
+                onChange={(e) => setDmDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') sendCurrentDm();
+                }}
+                placeholder={`Message ${activeDmAccount.name}...`}
+                className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
+              />
+              <button
+                type="button"
+                onClick={sendCurrentDm}
+                disabled={!dmDraft.trim()}
+                aria-label="Send direct message"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1d9bf0] text-white disabled:opacity-40"
+              >
+                <Send className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -812,7 +853,7 @@ export const XApp: React.FC<{
   const communityPosts = posts.filter((p) => p.community === 'university');
 
   const qLower = searchQuery.trim().toLowerCase();
-  const filteredAccounts = SORTED_CHARACTER_ACCOUNTS.filter(
+  const filteredAccounts = sortedAccounts.filter(
     (a) =>
       !qLower ||
       a.name.toLowerCase().includes(qLower) ||
@@ -828,7 +869,7 @@ export const XApp: React.FC<{
       )
     : [];
 
-  const dmContacts = CHARACTER_ACCOUNTS.filter((a) => a.id !== 'sanghyeok');
+  const dmContacts = CHARACTER_ACCOUNTS.filter((a) => a.id !== activeUserAccountId);
   const recentNotifications = posts
     .filter((p) => p.comments?.length || p.community === 'university')
     .slice(0, 6);
@@ -840,21 +881,21 @@ export const XApp: React.FC<{
         <button
           type="button"
           onClick={() => {
-            setSelectedAccountId('sanghyeok');
-            onSelectProfile?.('sanghyeok');
+            setSelectedAccountId(activeUserAccountId);
+            onSelectProfile?.(activeUserAccountId);
           }}
-          title="Lee Sanghyeok (@sanghyeok_lee)"
-          aria-label="Open Lee Sanghyeok profile"
+          title={`${selfAccount?.name ?? 'Profile'} (${selfAccount?.xHandle ?? ''})`}
+          aria-label={`Open ${selfAccount?.name ?? 'user'} profile`}
           className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 text-[11px] font-bold text-[#0f1419] shadow-xs transition-transform active:scale-95"
         >
-          {SANGHYEOK_ACCOUNT?.avatarUrl ? (
+          {selfAccount?.avatarUrl ? (
             <img
-              src={SANGHYEOK_ACCOUNT.avatarUrl}
-              alt="Lee Sanghyeok"
+              src={selfAccount.avatarUrl}
+              alt={selfAccount.name}
               className="h-full w-full object-cover"
             />
           ) : (
-            'LS'
+            selfAccount?.name?.[0] ?? 'U'
           )}
         </button>
 
@@ -966,7 +1007,7 @@ export const XApp: React.FC<{
               Accounts ({filteredAccounts.length})
             </p>
             {filteredAccounts.map((acc) => {
-              const isSelf = acc.id === 'sanghyeok';
+              const isSelf = acc.id === activeUserAccountId;
               return (
                 <button
                   key={acc.id}
@@ -1021,16 +1062,18 @@ export const XApp: React.FC<{
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setComposeCommunity('university');
-                  setComposeOpen(true);
-                }}
-                className="rounded-full bg-[#1d9bf0] px-3 py-1 text-[11.5px] font-bold text-white"
-              >
-                Post
-              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setComposeCommunity('university');
+                    setComposeOpen(true);
+                  }}
+                  className="rounded-full bg-[#1d9bf0] px-3 py-1 text-[11.5px] font-bold text-white"
+                >
+                  Post
+                </button>
+              )}
             </div>
           </div>
 
@@ -1152,7 +1195,7 @@ export const XApp: React.FC<{
       )}
 
       {/* Floating Blue Compose Button */}
-      {(navTab === 'home' || navTab === 'community') && (
+      {!readOnly && (navTab === 'home' || navTab === 'community') && (
         <button
           type="button"
           onClick={() => {
@@ -1311,7 +1354,11 @@ export const XApp: React.FC<{
             </button>
           </div>
           <div className="flex flex-1 gap-3 p-4">
-            {renderAvatar('sanghyeok', 'Lee Sanghyeok', 'h-10 w-10')}
+            {renderAvatar(
+              activeUserAccountId,
+              selfAccount?.name ?? 'Lee Sanghyeok',
+              'h-10 w-10'
+            )}
             <textarea
               autoFocus
               value={draft}
@@ -1558,6 +1605,8 @@ export const InstagramApp: React.FC<{
   stories?: IgStoryItem[];
   dmThreads?: DirectMessageThread[];
   activityAlerts?: IgActivityAlert[];
+  activeUserAccountId?: string;
+  readOnly?: boolean;
   initialDmAccountId?: string | null;
   onConsumeInitialDm?: () => void;
   onToggleLike: (id: string) => void;
@@ -1576,6 +1625,8 @@ export const InstagramApp: React.FC<{
   stories = [],
   dmThreads = [],
   activityAlerts = [],
+  activeUserAccountId = 'sanghyeok',
+  readOnly = false,
   initialDmAccountId = null,
   onConsumeInitialDm,
   onToggleLike,
@@ -1615,6 +1666,30 @@ export const InstagramApp: React.FC<{
   const onAdvanceTimeRef = useRef(onAdvanceTime);
   onAdvanceTimeRef.current = onAdvanceTime;
 
+  const selfAccount = useMemo(
+    () =>
+      CHARACTER_ACCOUNTS.find((a) => a.id === activeUserAccountId) ??
+      SANGHYEOK_ACCOUNT,
+    [activeUserAccountId]
+  );
+  const sortedAccounts = useMemo(
+    () =>
+      [...CHARACTER_ACCOUNTS].sort((a, b) => {
+        if (a.id === activeUserAccountId) return -1;
+        if (b.id === activeUserAccountId) return 1;
+        return 0;
+      }),
+    [activeUserAccountId]
+  );
+
+  useEffect(() => {
+    setSelectedAccountId(null);
+    setSelectedPostId(null);
+    setActiveDmAccountId(null);
+    setActiveStoryAccountId(null);
+    setNavTab('home');
+  }, [activeUserAccountId]);
+
   const visiblePosts = posts.filter((p) => !IG_UNACCESSIBLE_IDS.has(p.accountId));
   const selectedAccount =
     selectedAccountId && !IG_UNACCESSIBLE_IDS.has(selectedAccountId)
@@ -1627,19 +1702,9 @@ export const InstagramApp: React.FC<{
     stories.find((s) => s.accountId === activeStoryAccountId) ?? null;
   const unreadDmCount = dmThreads.reduce((sum, t) => sum + t.unread, 0);
 
-  const storyOrderAccounts = SORTED_CHARACTER_ACCOUNTS.filter(
-    (a) =>
-      !IG_UNACCESSIBLE_IDS.has(a.id) ||
-      stories.some((s) => s.accountId === a.id)
-  ).sort((a, b) => {
-    if (a.id === 'sanghyeok') return -1;
-    if (b.id === 'sanghyeok') return 1;
-    const aHas = stories.some((s) => s.accountId === a.id);
-    const bHas = stories.some((s) => s.accountId === b.id);
-    if (aHas && !bHas) return -1;
-    if (!aHas && bHas) return 1;
-    return 0;
-  });
+  const storyOrderAccounts = sortedAccounts.filter((a) =>
+    stories.some((s) => s.accountId === a.id)
+  );
 
   const openDmWithAccount = (accountId: string) => {
     setSelectedAccountId(null);
@@ -1966,25 +2031,31 @@ export const InstagramApp: React.FC<{
         </div>
 
         <div className="border-t border-zinc-100 bg-white px-3 pt-2.5 pb-1">
-          <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
-            <input
-              value={commentDraft}
-              onChange={(e) => setCommentDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') submitIgComment();
-              }}
-              placeholder="Add a comment as lee.sanghyeok..."
-              className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
-            />
-            <button
-              type="button"
-              onClick={submitIgComment}
-              disabled={!commentDraft.trim()}
-              className="px-2 text-[13px] font-bold text-[#0095f6] disabled:opacity-40"
-            >
-              Post
-            </button>
-          </div>
+          {readOnly ? (
+            <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-center text-[12.5px] text-zinc-400">
+              Read-only on {selfAccount?.name ?? 'this'}&apos;s phone
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5">
+              <input
+                value={commentDraft}
+                onChange={(e) => setCommentDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') submitIgComment();
+                }}
+                placeholder={`Add a comment as ${selfAccount?.igHandle ?? 'lee.sanghyeok'}...`}
+                className="flex-1 bg-transparent text-[13.5px] text-[#0f1419] outline-none placeholder:text-zinc-400"
+              />
+              <button
+                type="button"
+                onClick={submitIgComment}
+                disabled={!commentDraft.trim()}
+                className="px-2 text-[13px] font-bold text-[#0095f6] disabled:opacity-40"
+              >
+                Post
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -1993,7 +2064,7 @@ export const InstagramApp: React.FC<{
   /* ---- INSTAGRAM PROFILE VIEW ---- */
   if (selectedAccount) {
     const accountPosts = visiblePosts.filter((p) => p.accountId === selectedAccount.id);
-    const isSelf = selectedAccount.id === 'sanghyeok';
+    const isSelf = selectedAccount.id === activeUserAccountId;
     return (
       <div className="flex h-full flex-col bg-white pt-[90px] pb-6 text-[#0f1419]">
         <div className="flex items-center justify-between border-b border-zinc-100 px-3 pb-3">
@@ -2199,7 +2270,7 @@ export const InstagramApp: React.FC<{
                 Instagram Direct · @{activeDmAccount.igHandle}
               </p>
               <p className="mt-1 text-[12px] text-[#536471]">
-                Send a private message from @lee.sanghyeok.
+                Send a private message from @{selfAccount?.igHandle ?? 'lee.sanghyeok'}.
               </p>
             </div>
           ) : (
@@ -2254,43 +2325,49 @@ export const InstagramApp: React.FC<{
         </div>
 
         <div className="border-t border-zinc-100 px-3 pt-2.5 pb-1">
-          <div className="flex items-end gap-2 rounded-[22px] border border-zinc-200 bg-zinc-50 px-3.5 py-2">
-            <textarea
-              ref={dmTextareaRef}
-              rows={1}
-              value={dmDraft}
-              readOnly={isDmAutoTyping}
-              onChange={(e) => {
-                if (!isDmAutoTyping) setDmDraft(e.target.value);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  sendCurrentIgDm();
-                }
-              }}
-              placeholder="Message..."
-              className="no-scrollbar max-h-[108px] flex-1 resize-none overflow-y-auto bg-transparent text-[13.5px] leading-snug text-[#0f1419] outline-none placeholder:text-zinc-400"
-            />
-            <motion.button
-              type="button"
-              onClick={sendCurrentIgDm}
-              disabled={!dmDraft.trim() || isDmAutoTyping}
-              animate={{ scale: isPressingDmSend ? 0.86 : 1 }}
-              transition={{ duration: 0.12 }}
-              aria-label="Send Instagram Direct message"
-              className="pb-0.5 px-2 text-[13px] font-semibold text-[#0095f6] disabled:opacity-40"
-            >
-              Send
-            </motion.button>
-          </div>
+          {readOnly ? (
+            <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-center text-[12.5px] text-zinc-400">
+              Read-only on {selfAccount?.name ?? 'this'}&apos;s phone
+            </div>
+          ) : (
+            <div className="flex items-end gap-2 rounded-[22px] border border-zinc-200 bg-zinc-50 px-3.5 py-2">
+              <textarea
+                ref={dmTextareaRef}
+                rows={1}
+                value={dmDraft}
+                readOnly={isDmAutoTyping}
+                onChange={(e) => {
+                  if (!isDmAutoTyping) setDmDraft(e.target.value);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendCurrentIgDm();
+                  }
+                }}
+                placeholder="Message..."
+                className="no-scrollbar max-h-[108px] flex-1 resize-none overflow-y-auto bg-transparent text-[13.5px] leading-snug text-[#0f1419] outline-none placeholder:text-zinc-400"
+              />
+              <motion.button
+                type="button"
+                onClick={sendCurrentIgDm}
+                disabled={!dmDraft.trim() || isDmAutoTyping}
+                animate={{ scale: isPressingDmSend ? 0.86 : 1 }}
+                transition={{ duration: 0.12 }}
+                aria-label="Send Instagram Direct message"
+                className="pb-0.5 px-2 text-[13px] font-semibold text-[#0095f6] disabled:opacity-40"
+              >
+                Send
+              </motion.button>
+            </div>
+          )}
         </div>
       </div>
     );
   }
 
   const qLower = query.trim().toLowerCase();
-  const filteredAccounts = SORTED_CHARACTER_ACCOUNTS.filter(
+  const filteredAccounts = sortedAccounts.filter(
     (a) =>
       !IG_UNACCESSIBLE_IDS.has(a.id) &&
       (!qLower ||
@@ -2299,7 +2376,7 @@ export const InstagramApp: React.FC<{
         a.bio.toLowerCase().includes(qLower))
   );
   const igContacts = CHARACTER_ACCOUNTS.filter(
-    (a) => a.id !== 'sanghyeok' && !IG_UNACCESSIBLE_IDS.has(a.id)
+    (a) => a.id !== activeUserAccountId && !IG_UNACCESSIBLE_IDS.has(a.id)
   );
   const hasUnseenStories = stories.some((s) => !s.seen);
 
@@ -2310,20 +2387,20 @@ export const InstagramApp: React.FC<{
         <button
           type="button"
           onClick={() => {
-            setSelectedAccountId('sanghyeok');
-            onSelectProfile?.('sanghyeok');
+            setSelectedAccountId(activeUserAccountId);
+            onSelectProfile?.(activeUserAccountId);
           }}
-          aria-label="Open Lee Sanghyeok Instagram profile"
+          aria-label={`Open ${selfAccount?.name ?? 'user'} Instagram profile`}
           className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 text-[11px] font-bold shadow-xs transition-transform active:scale-95"
         >
-          {SANGHYEOK_ACCOUNT?.avatarUrl ? (
+          {selfAccount?.avatarUrl ? (
             <img
-              src={SANGHYEOK_ACCOUNT.avatarUrl}
-              alt="Lee Sanghyeok"
+              src={selfAccount.avatarUrl}
+              alt={selfAccount.name}
               className="h-full w-full object-cover"
             />
           ) : (
-            'LS'
+            selfAccount?.name?.[0] ?? 'U'
           )}
         </button>
 
@@ -2351,65 +2428,67 @@ export const InstagramApp: React.FC<{
       {navTab === 'home' && (
         <div className="no-scrollbar flex-1 overflow-y-auto pb-28">
           {/* Stories Strip */}
-          <div className="no-scrollbar flex gap-3.5 overflow-x-auto border-b border-zinc-100 px-4 py-3">
-            {storyOrderAccounts.map((acc) => {
-              const isSelf = acc.id === 'sanghyeok';
-              const activeStory = stories.find((s) => s.accountId === acc.id);
-              const isUnseen = Boolean(activeStory && !activeStory.seen);
-              return (
-                <button
-                  key={acc.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveStoryAccountId(acc.id);
-                    if (activeStory) {
-                      onViewStory?.(activeStory.id, acc.id);
-                    }
-                  }}
-                  className="flex shrink-0 flex-col items-center gap-1"
-                >
-                  <div
-                    className={`relative flex h-14 w-14 items-center justify-center rounded-full p-[2px] ${
-                      isSelf
-                        ? 'bg-zinc-200'
-                        : activeStory && !isUnseen
-                        ? 'bg-zinc-300'
-                        : 'bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600'
-                    }`}
+          {storyOrderAccounts.length > 0 && (
+            <div className="no-scrollbar flex gap-3.5 overflow-x-auto border-b border-zinc-100 px-4 py-3">
+              {storyOrderAccounts.map((acc) => {
+                const isSelf = acc.id === activeUserAccountId;
+                const activeStory = stories.find((s) => s.accountId === acc.id);
+                const isUnseen = Boolean(activeStory && !activeStory.seen);
+                return (
+                  <button
+                    key={acc.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveStoryAccountId(acc.id);
+                      if (activeStory) {
+                        onViewStory?.(activeStory.id, acc.id);
+                      }
+                    }}
+                    className="flex shrink-0 flex-col items-center gap-1"
                   >
                     <div
-                      className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-white text-[13px] font-bold text-white uppercase"
-                      style={{
-                        background: `linear-gradient(135deg, ${acc.avatarPalette[0]}, ${acc.avatarPalette[1]})`,
-                      }}
+                      className={`relative flex h-14 w-14 items-center justify-center rounded-full p-[2px] ${
+                        isSelf
+                          ? 'bg-zinc-200'
+                          : activeStory && !isUnseen
+                          ? 'bg-zinc-300'
+                          : 'bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600'
+                      }`}
                     >
-                      {acc.avatarUrl ? (
-                        <img
-                          src={acc.avatarUrl}
-                          alt={acc.name}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        acc.name[0]
+                      <div
+                        className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-white text-[13px] font-bold text-white uppercase"
+                        style={{
+                          background: `linear-gradient(135deg, ${acc.avatarPalette[0]}, ${acc.avatarPalette[1]})`,
+                        }}
+                      >
+                        {acc.avatarUrl ? (
+                          <img
+                            src={acc.avatarUrl}
+                            alt={acc.name}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          acc.name[0]
+                        )}
+                      </div>
+                      {isUnseen && (
+                        <span className="absolute -bottom-0.5 rounded-full border border-white bg-[#ff3040] px-1.5 py-[1px] text-[8px] font-bold tracking-wider text-white uppercase">
+                          New
+                        </span>
                       )}
                     </div>
-                    {isUnseen && (
-                      <span className="absolute -bottom-0.5 rounded-full border border-white bg-[#ff3040] px-1.5 py-[1px] text-[8px] font-bold tracking-wider text-white uppercase">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <span
-                    className={`max-w-[60px] truncate text-[11px] ${
-                      isUnseen ? 'font-semibold text-[#0f1419]' : 'text-[#536471]'
-                    }`}
-                  >
-                    {isSelf ? 'Your Story' : acc.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    <span
+                      className={`max-w-[60px] truncate text-[11px] ${
+                        isUnseen ? 'font-semibold text-[#0f1419]' : 'text-[#536471]'
+                      }`}
+                    >
+                      {isSelf ? 'Your Story' : acc.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Light-mode Feed */}
           <div className="divide-y divide-zinc-100">
@@ -2539,7 +2618,7 @@ export const InstagramApp: React.FC<{
           </div>
           <div className="no-scrollbar flex-1 divide-y divide-zinc-100 overflow-y-auto pb-28">
             {filteredAccounts.map((acc) => {
-              const isSelf = acc.id === 'sanghyeok';
+              const isSelf = acc.id === activeUserAccountId;
               return (
                 <button
                   key={acc.id}
@@ -2870,7 +2949,7 @@ export const InstagramApp: React.FC<{
       </div>
 
       {/* Story Overlay */}
-      {activeStoryAccount && (
+      {activeStoryAccount && activeStoryItem && (
         <div
           onClick={() => {
             setActiveStoryAccountId(null);
@@ -2965,39 +3044,31 @@ export const InstagramApp: React.FC<{
             </div>
 
             {/* Story Sticker / Caption Content */}
-            {activeStoryItem ? (
-              <div className="relative z-10 flex h-[calc(100%-64px)] flex-col items-center justify-end px-5 pb-5">
-                {activeStoryItem.taggedHandle && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveStoryAccountId(null);
-                      setStoryReplyDraft('');
-                      setStorySentNotice(false);
-                      if (activeStoryItem.taggedAccountId) {
-                        setSelectedAccountId(activeStoryItem.taggedAccountId);
-                        onSelectProfile?.(activeStoryItem.taggedAccountId);
-                      }
-                    }}
-                    className="mb-2.5 rounded-lg bg-white/95 px-3 py-1 text-[12.5px] font-bold tracking-tight text-black shadow-md transition-transform hover:scale-105"
-                  >
-                    {activeStoryItem.taggedHandle}
-                  </button>
-                )}
-                {activeStoryItem.caption && (
-                  <p className="max-w-full text-center text-[15px] font-medium text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                    {activeStoryItem.caption}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="relative z-10 flex h-[calc(100%-64px)] items-center justify-center px-6">
-                <p className="text-center text-[15.5px] font-medium text-white/90">
-                  {activeStoryAccount.bio}
+            <div className="relative z-10 flex h-[calc(100%-64px)] flex-col items-center justify-end px-5 pb-5">
+              {activeStoryItem.taggedHandle && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveStoryAccountId(null);
+                    setStoryReplyDraft('');
+                    setStorySentNotice(false);
+                    if (activeStoryItem.taggedAccountId) {
+                      setSelectedAccountId(activeStoryItem.taggedAccountId);
+                      onSelectProfile?.(activeStoryItem.taggedAccountId);
+                    }
+                  }}
+                  className="mb-2.5 rounded-lg bg-white/95 px-3 py-1 text-[12.5px] font-bold tracking-tight text-black shadow-md transition-transform hover:scale-105"
+                >
+                  {activeStoryItem.taggedHandle}
+                </button>
+              )}
+              {activeStoryItem.caption && (
+                <p className="max-w-full text-center text-[15px] font-medium text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  {activeStoryItem.caption}
                 </p>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           {/* Bottom Instagram Story Bar: "Send message" pill + Heart + Send */}
@@ -3009,10 +3080,12 @@ export const InstagramApp: React.FC<{
               <input
                 type="text"
                 value={storyReplyDraft}
+                disabled={readOnly}
                 onChange={(e) => setStoryReplyDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
+                    if (readOnly) return;
                     const trimmed = storyReplyDraft.trim();
                     if (!trimmed) return;
                     onSendDm?.(
@@ -3024,8 +3097,14 @@ export const InstagramApp: React.FC<{
                     setTimeout(() => setStorySentNotice(false), 1800);
                   }
                 }}
-                placeholder={storySentNotice ? 'Sent' : 'Send message'}
-                className="w-full bg-transparent text-[13.5px] text-white outline-none placeholder:text-white/85"
+                placeholder={
+                  readOnly
+                    ? 'Read-only preview'
+                    : storySentNotice
+                    ? 'Sent'
+                    : 'Send message'
+                }
+                className="w-full bg-transparent text-[13.5px] text-white outline-none placeholder:text-white/85 disabled:opacity-60"
               />
             </div>
 
@@ -3053,31 +3132,33 @@ export const InstagramApp: React.FC<{
               );
             })()}
 
-            <button
-              type="button"
-              onClick={() => {
-                const trimmed = storyReplyDraft.trim();
-                if (trimmed) {
-                  onSendDm?.(
-                    activeStoryAccount.id,
-                    `Replied to story: ${trimmed}`
-                  );
-                  setStoryReplyDraft('');
-                  setStorySentNotice(true);
-                  setTimeout(() => setStorySentNotice(false), 1800);
-                } else {
-                  const targetAcc = activeStoryAccount.id;
-                  setActiveStoryAccountId(null);
-                  setStoryReplyDraft('');
-                  setStorySentNotice(false);
-                  openDmWithAccount(targetAcc);
-                }
-              }}
-              aria-label="Send story reply"
-              className="flex h-9 w-9 shrink-0 items-center justify-center text-white transition-transform active:scale-90"
-            >
-              <Send className="h-5.5 w-5.5" />
-            </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => {
+                  const trimmed = storyReplyDraft.trim();
+                  if (trimmed) {
+                    onSendDm?.(
+                      activeStoryAccount.id,
+                      `Replied to story: ${trimmed}`
+                    );
+                    setStoryReplyDraft('');
+                    setStorySentNotice(true);
+                    setTimeout(() => setStorySentNotice(false), 1800);
+                  } else {
+                    const targetAcc = activeStoryAccount.id;
+                    setActiveStoryAccountId(null);
+                    setStoryReplyDraft('');
+                    setStorySentNotice(false);
+                    openDmWithAccount(targetAcc);
+                  }
+                }}
+                aria-label="Send story reply"
+                className="flex h-9 w-9 shrink-0 items-center justify-center text-white transition-transform active:scale-90"
+              >
+                <Send className="h-5.5 w-5.5" />
+              </button>
+            )}
           </div>
         </div>
       )}

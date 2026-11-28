@@ -48,18 +48,18 @@ text: At least those guys won't be posting garbage anymore... but my god...
 sender: them
 time: 12:02
 delay: 3800
-text: They were livestreaming inside a tent in the woods right behind campus and the Bunny just appeared out of nowhere. He murdered both of them inside the tent off-camera, and the stream stayed live for a few minutes before the platform took it completely down.
+text: They were livestreaming. He murdered both of them inside the tent.
 
 ---
 sender: them
 time: 12:02
 delay: 3800
-text: The police found their bodies this morning with precise stab wounds—both died right there on the spot. The killer isn't even afraid to hide anymore... he's going to destroy this whole city, Sanghyeok.
+text: The killer isn't even afraid to hide anymore... he's going to destroy this whole city, Sanghyeok.
 
 ---
 sender: me
 time: 12:03
-text: Hyunjun, listen to me—breathe. Close the news feed and stay away from the windows. Do not go anywhere near the campus woods.
+text: Close the news feed and stay away from internet. Just stay calm and in your room.
 
 ---
 sender: them
@@ -70,10 +70,10 @@ text: How am I supposed to stay calm?! He literally attacked people right behind
 ---
 sender: me
 time: 12:04
-text: I'm already on my way back to Dorm 304—I'll be home in just a few minutes. Lock the door from the inside and try to calm down until I get there, alright?
+text: I'm already on my way back to Dorm. I'll be home in just a few minutes. Ty to calm down until I get there, alright?
 
 ---
 sender: them
 time: 12:04
 delay: 2600
-text: Okay... okay, please hurry. I bolted the door and I'm waiting for you.
+text: Okay...

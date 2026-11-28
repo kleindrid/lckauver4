@@ -4,8 +4,8 @@
 
 Chapter: 8
 Time: 2m
-Likes: 4280
-Reposts: 1940
+Likes: 5
+Reposts: 5
 Image: none
 Text: BREAKING: TwinSkulls hosts found brutally stabbed inside a tent in the woods behind Gyeong-gwan University after a live broadcast captured the Bunny entering off-camera. Platform terminated the stream minutes later; both victims died at the scene.
 Comments:
@@ -16,8 +16,8 @@ ghost | Night Shift | @gg_nightshift | 1m | Three nights ago it was the woods ne
 ---
 Chapter: 1, 2, 3
 Time: 18h
-Likes: 1480
-Reposts: 642
+Likes: 5
+Reposts: 4
 Image: /assets/aistudio/kiinpost3_18317b9e.jpg
 Text: ERROR REIGNITED: Five AllStar band members dead in Gyeong-gwan garage fire & original 2008 rabbit costume stolen from the police vault. Police urge residents to stay indoors after dark.
 Comments:
@@ -30,8 +30,8 @@ ghost | Press Watch | @press_watch_kr | 10h | Police briefing refused to answer 
 ---
 Chapter: 2, 3, 4
 Time: 12h
-Likes: 920
-Reposts: 315
+Likes: 5
+Reposts: 3
 Image: /assets/aistudio/kiinpost2_ec64e2cc.jpg
 Text: Patrol units sweeping Gyeong-gwan alleyways at dusk as witnesses continue refusing on-record interviews.
 Comments:
@@ -42,8 +42,8 @@ ghost | Local Storefront | @commercial_st_shop | 7h | Closed our shutters at 6 P
 ---
 Chapter: 1, 2, 3, 4
 Time: 14d
-Likes: 640
-Reposts: 198
+Likes: 5
+Reposts: 3
 Image: /assets/aistudio/kiinpost1_db432ed1.jpg
 Text: Pulling old regional print archives from the 2008 case file before filing tonight's column.
 Comments:
@@ -53,8 +53,8 @@ ghost | Anon Tip | @anon_gg_2008 | 13d | Look closely at who transferred out of 
 ---
 Chapter: 5, 6, 7
 Time: 3h
-Likes: 2890
-Reposts: 1120
+Likes: 5
+Reposts: 5
 Image: none
 Text: To the viral podcast duo turning Gyeong-gwan's murders into drinking games and suspect polls: fabrication is not reporting, and the backlash you're catching right now is long overdue.
 Comments:
@@ -64,8 +64,8 @@ ghost | Civic Desk | @civic_reporter_k | 1h | Their subscriber count has been cr
 ---
 Chapter: 4
 Time: 14m
-Likes: 3120
-Reposts: 1490
+Likes: 5
+Reposts: 5
 Image: none
 Text: BREAKING: Lead homicide lieutenant and his wife found murdered inside their home before dawn. Sources say every phone, computer, and evidence drive inside the residence was smashed.
 Comments:
@@ -78,13 +78,19 @@ ghost | GGU Student | @ggu_anon_24 | 3m | Half my dorm is packing up to leave to
 ---
 Chapter: 1, 2, 3, 4, 5, 6
 Time: 5d
-Likes: 9
+Likes: 5
 Reposts: 2
 Image: none
 Text: Still digging through 2008 municipal microfiche at 11 PM because official press summaries always skip the footnotes.
 Comments:
 ghost | Archival Ink | @archival_ink | 5d | Black coffee and dusty binders, classic Kiin night.
 
-
-
-
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Time: 22d
+Likes: 4
+Reposts: 1
+Image: none
+Text: Late train back from Seongnam City Hall after another stonewalled records request. Funny how public documents turn "misplaced" every ten years.
+Comments:
+ghost | Press Watch | @press_watch_kr | 22d | Keep filing appeals, half the city desk reads your regional briefs before morning coffee.

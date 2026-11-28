@@ -347,7 +347,7 @@ export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-[12px] font-bold tracking-wide ${getSpeakerColorClass(
+                        className={`font-special-elite text-[12.5px] tracking-wide ${getSpeakerColorClass(
                           line.speaker
                         )}`}
                       >
@@ -560,7 +560,7 @@ export const VoiceMemosApp: React.FC<VoiceMemosAppProps> = ({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-[12px] font-bold ${getSpeakerColorClass(
+                    className={`font-special-elite text-[12.5px] tracking-wide ${getSpeakerColorClass(
                       line.speaker
                     )}`}
                   >

@@ -14,4 +14,4 @@ detectiveNotes: Cause of death seem to be blunt trauma.
 if_dead: minhyung
 time: Oct 24 · 19:30
 title: Forensics & Post-Mortem Note
-text: Confirmed deceased near Dohyeon's villa. Time of death estimated between 00:30 and 02:30 during the party. Phone and transit maps recovered by precinct forensics. 
+text: Confirmed deceased near Dohyeon's villa. Time of death estimated between 00:30 and 02:30 during the party. Transit maps and his locked phone were recovered by police at the crime scene; the locked phone was later taken home by the Chief Lieutenant and destroyed before anyone ever accessed the videos on it. 

@@ -7,12 +7,12 @@ text: Update (10:52): Checked Wangho's social feeds—nothing violent, only an o
 ---
 
 id: ch6_safari
-text: Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack—and an irregular late birth filing in November 2008 tied to a former Old District household worker. Wangho's suspicion about that resident can't be dismissed anymore.
+text: Update (10:56): Searched online for the 2008 missing children records in South Korea. Archived bulletins describe a woman seen carrying a bundled toddler near the rail overpass two days after the attack. Wangho's suspicion about that resident can't be dismissed anymore.
 
 ---
 
 id: ch6_kang_hyunjun
-text: Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother, then liked two of Minseok's Instagram posts and sent him a polite DM explaining I was Minhyung's dormmate and had some things he left behind. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.
+text: Update (17:13): Checked Geumjae's socials—nothing useful, not even a photo of him. Sent an encrypted email to Inspector Kang asking if there were any sealed files on Wangho's brother. Kang replied that neither he nor his colleagues have anything beyond published records, noted the woman at the station wanted a restraining order because Wangho kept following her family asking for a DNA test, and stressed our priority is identifying the killer. Two hours passed with still no reply from Minseok, so I asked Hyunjun where he lives—Seongnam Side-Street House off Seongnam-ro, shared with Jung Jihoon and Kim Hyukkyu. Heading over now to take Minhyung's things to him.
 
 ---
 
@@ -72,4 +72,24 @@ text: Update (15:10): Got back to Dorm 304 exhausted and collapsed onto the livi
 ---
 
 id: ch8_kang_keys_mail
-text: Update (20:02): Woke up around 8 PM on the dorm sofa thinking back to what Moon said—claiming the killer has been visiting Dorm 304. I emailed Inspector Kang right away to ask whether police recovered Minhyung's dorm keys at the site where his body was found. If the keys weren't there, the killer could have stolen them straight off Minhyung to enter the dorm freely.
+text: Update (22:02): Woke up around 10 PM in my bedroom at Dorm 304 thinking back to what Moon said—claiming the killer has been visiting our dorm. I emailed Inspector Kang right away to ask whether police recovered Minhyung's dorm keys at the site where his body was found. If the keys weren't there, the killer could have stolen them straight off Minhyung to enter Dorm 304 freely.
+
+---
+
+id: ch8_wangho_final
+text: Update (22:12): Needing someone to talk to after sending that email, I messaged Wangho on WhatsApp. Geumjae's DNA results aren't out yet, and Wangho admitted he was mugged earlier today walking back from the market by a young guy with a kitchen knife who only took his watch and accessories—leaving his phone and ID, though Wangho swears he recognized those eyes from campus. He's too afraid of drawing police attention right now and just wants peace until the test returns, terrified the killer might break into his house. I promised to do everything I can so things work out, got a quick photo from him confirming he's safe at home, blamed my own tension on campus stress, and wished him good night before turning in.
+
+---
+
+id: ch9_hyunjun_guards
+text: Update (08:39): As soon as I closed Kang's email, Hyunjun messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.
+
+---
+
+id: ch9_minseok_dm
+text: Update (08:44): Right after talking with Hyunjun, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.
+
+---
+
+id: ch9_library_ride
+text: Update (12:24): Drove to campus at noon with Minhyung's belongings. Inside the central library, I spotted Jaehyuk hurrying away from a research terminal still displaying a medical article before Minseok called out to me. I handed over Minhyung's bag at the car and agreed to drive Minseok home. On the way, his flat composure struck a nerve—he brushed off Kwanghee's death, called himself dissociated on autopilot, and claimed he trusts me because he's the only survivor who saw the killer face-to-face and knows Kwanghee is dead even without a body. When he ran into a corner minimarket near his place, he left his unlocked phone right on the passenger seat. With Kyu I already have leads, but on Jihoon—caught at McDonald's during the crime window—I have almost nothing. I picked up Minseok's phone and rolled up the windows.

@@ -41,12 +41,14 @@ import { AVAILABLE_WEATHER_CITIES } from '../../data/initialData';
 /* ---------------- 1. PHOTOS / GALLERY & CAMERA ROLL ---------------- */
 export const PhotosApp: React.FC<{
   photos: PhotoItem[];
+  readOnly?: boolean;
   onToggleFav: (id: string) => void;
   onDeletePhoto: (id: string) => void;
   onOpenCamera?: () => void;
   initialTab?: 'all' | 'dormitory' | 'camera' | 'favorites';
 }> = ({
   photos,
+  readOnly = false,
   onToggleFav,
   onDeletePhoto,
   onOpenCamera,
@@ -160,20 +162,22 @@ export const PhotosApp: React.FC<{
             >
               <Info className="h-4 w-4" />
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                const nextPhoto =
-                  filtered[selectedIndex + 1] ?? filtered[selectedIndex - 1] ?? null;
-                onDeletePhoto(selected.id);
-                setSelectedId(nextPhoto ? nextPhoto.id : null);
-                setShowInfo(false);
-              }}
-              aria-label="Delete photo"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-red-500 hover:bg-red-50"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => {
+                  const nextPhoto =
+                    filtered[selectedIndex + 1] ?? filtered[selectedIndex - 1] ?? null;
+                  onDeletePhoto(selected.id);
+                  setSelectedId(nextPhoto ? nextPhoto.id : null);
+                  setShowInfo(false);
+                }}
+                aria-label="Delete photo"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-red-500 hover:bg-red-50"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -342,14 +346,18 @@ export const PhotosApp: React.FC<{
               ? 'No camera snapshots yet'
               : emptyKind === 'dormitory'
               ? 'Dormitory folder is empty'
-              : 'No favorite photos'}
+              : emptyKind === 'favorites'
+              ? 'No favorite photos'
+              : 'No photos yet'}
           </p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-500">
             {emptyKind === 'camera'
               ? 'Take a photo in the Camera app to view it here in your Camera Roll.'
               : emptyKind === 'dormitory'
-              ? 'Drop dormitory images in src/assets/gallery/dormitory/ to display them here.'
-              : 'Tap the heart inside any photo to bookmark it here.'}
+              ? 'No dormitory photos saved on this phone.'
+              : emptyKind === 'favorites'
+              ? 'Tap the heart inside any photo to bookmark it here.'
+              : 'Your photo library is empty.'}
           </p>
           {emptyKind === 'camera' && onOpenCamera && (
             <button
@@ -614,6 +622,7 @@ export const MailApp: React.FC<{
   savedAudioRecordingIds?: string[];
   completedAudioMailIds?: string[];
   onReadMail: (id: string) => void;
+  onCloseMail?: (id: string) => void;
   onSendMail: (to: string, subject: string, body: string) => void;
   onCompleteScriptedMail?: (compose: MailScriptedCompose) => void;
   onQuickReplyMail?: (mailId: string) => void;
@@ -626,6 +635,7 @@ export const MailApp: React.FC<{
   savedAudioRecordingIds = [],
   completedAudioMailIds = [],
   onReadMail,
+  onCloseMail,
   onSendMail,
   onCompleteScriptedMail,
   onQuickReplyMail,
@@ -775,7 +785,10 @@ export const MailApp: React.FC<{
         <div className="flex items-center justify-between border-b border-white/10 px-3 pb-3">
           <button
             type="button"
-            onClick={() => setSelectedId(null)}
+            onClick={() => {
+              onCloseMail?.(selected.id);
+              setSelectedId(null);
+            }}
             className="inline-flex items-center gap-1 text-[14px] font-medium text-blue-400"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -1151,10 +1164,11 @@ export const CalendarApp: React.FC<{
 /* ---------------- 5. NOTES ---------------- */
 export const NotesApp: React.FC<{
   notes: NoteItem[];
+  readOnly?: boolean;
   onSaveNote: (note: NoteItem) => void;
   onCreateNote: () => NoteItem;
   onDeleteNote: (id: string) => void;
-}> = ({ notes, onSaveNote, onCreateNote, onDeleteNote }) => {
+}> = ({ notes, readOnly = false, onSaveNote, onCreateNote, onDeleteNote }) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
 
@@ -1172,31 +1186,39 @@ export const NotesApp: React.FC<{
             <ChevronLeft className="h-5 w-5" />
             <span>Notes</span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              onDeleteNote(editingNote.id);
-              setEditingId(null);
-            }}
-            className="text-red-400"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={() => {
+                onDeleteNote(editingNote.id);
+                setEditingId(null);
+              }}
+              className="text-red-400"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          )}
         </div>
         <div className="flex flex-1 flex-col p-4">
           <input
             value={editingNote.title}
-            onChange={(e) =>
-              onSaveNote({ ...editingNote, title: e.target.value, updatedAt: 'Just now' })
-            }
+            readOnly={readOnly}
+            onChange={(e) => {
+              if (!readOnly) {
+                onSaveNote({ ...editingNote, title: e.target.value, updatedAt: 'Just now' });
+              }
+            }}
             placeholder="Title"
             className="bg-transparent text-[22px] font-bold text-white outline-none"
           />
           <textarea
             value={editingNote.body}
-            onChange={(e) =>
-              onSaveNote({ ...editingNote, body: e.target.value, updatedAt: 'Just now' })
-            }
+            readOnly={readOnly}
+            onChange={(e) => {
+              if (!readOnly) {
+                onSaveNote({ ...editingNote, body: e.target.value, updatedAt: 'Just now' });
+              }
+            }}
             placeholder="Start typing..."
             className="mt-3 flex-1 resize-none bg-transparent text-[15px] leading-relaxed text-zinc-200 outline-none"
           />
@@ -1215,16 +1237,18 @@ export const NotesApp: React.FC<{
     <div className="flex h-full flex-col bg-[#121214] px-4 pt-[90px] pb-6 text-white">
       <div className="flex items-center justify-between">
         <h1 className="text-[30px] font-bold">Notes</h1>
-        <button
-          type="button"
-          onClick={() => {
-            const created = onCreateNote();
-            setEditingId(created.id);
-          }}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffd60a]/20 text-[#ffd60a]"
-        >
-          <Plus className="h-5 w-5" />
-        </button>
+        {!readOnly && (
+          <button
+            type="button"
+            onClick={() => {
+              const created = onCreateNote();
+              setEditingId(created.id);
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ffd60a]/20 text-[#ffd60a]"
+          >
+            <Plus className="h-5 w-5" />
+          </button>
+        )}
       </div>
       <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#1c1c1e] px-3 py-2">
         <Search className="h-4 w-4 text-zinc-500" />

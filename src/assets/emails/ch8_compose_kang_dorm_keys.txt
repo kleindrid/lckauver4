@@ -2,7 +2,7 @@ id: ch8-mail-kang-dorm-keys
 type: compose
 to: kang.minhyeok@ggpd.gov.kr
 subject: Urgent Question: Lee Minhyung Crime Scene & Dorm 304 Keys
-time: 20:02
+time: 22:02
 body: Inspector Kang,
 
 Sorry to message at night, but something alarming came up at Dorm 304 earlier.

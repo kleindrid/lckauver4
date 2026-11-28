@@ -1,10 +1,17 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { BookOpen, ChevronRight, Search } from 'lucide-react';
-import { AppId, JournalEntry, WeatherCity } from '../types/phone';
-import { AppIcon } from './AppIcons';
+import {
+  AppId,
+  JournalEntry,
+  MinseokGameId,
+  PhoneOwner,
+  WeatherCity,
+} from '../types/phone';
+import { AppIcon, GameAppIcon } from './AppIcons';
 
 interface HomeScreenProps {
+  phoneOwner?: PhoneOwner;
   weekdayLabel?: string;
   dayNumber?: number;
   chapterNumber?: number;
@@ -16,6 +23,7 @@ interface HomeScreenProps {
   unreadInstagramCount?: number;
   dossiersUnlocked?: boolean;
   onOpenApp: (app: AppId) => void;
+  onOpenGame?: (gameTitle: string) => void;
   onOpenSearch: () => void;
 }
 
@@ -33,9 +41,29 @@ const BOTTOM_ROW_APPS: { id: AppId; label: string }[] = [
   { id: 'instagram', label: 'Instagram' },
 ];
 
+const MINSEOK_ROW_1_APPS: { id: AppId; label: string }[] = [
+  { id: 'notes', label: 'Notes' },
+  { id: 'maps', label: 'Maps' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'weather', label: 'Weather' },
+];
+
+const MINSEOK_ROW_2_APPS: { id: AppId; label: string }[] = [
+  { id: 'x', label: 'X' },
+  { id: 'instagram', label: 'Instagram' },
+];
+
+const MINSEOK_GAMES: { id: MinseokGameId; label: string }[] = [
+  { id: 'game-rift', label: 'Wild Rift' },
+  { id: 'game-valley', label: 'Cozy Valley' },
+  { id: 'game-phasma', label: 'Phasma Co-op' },
+  { id: 'game-odyssey', label: 'Star Odyssey' },
+];
+
 const DOCK_APPS: AppId[] = ['phone', 'safari', 'whatsapp'];
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
+  phoneOwner = 'sanghyeok',
   weekdayLabel = 'Thursday',
   dayNumber = 22,
   chapterNumber = 1,
@@ -45,12 +73,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   unreadInstagramCount = 0,
   dossiersUnlocked = false,
   onOpenApp,
+  onOpenGame,
   onOpenSearch,
 }) => {
   const [page, setPage] = useState<0 | 1>(0);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const blockNextClickRef = useRef(false);
 
+  const isMinseokPhone = phoneOwner === 'minseok';
   const latestJournal = journalEntries[0];
   const earlierJournals = journalEntries.slice(1, 2);
 
@@ -65,7 +95,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     const dy = e.clientY - swipeStartRef.current.y;
     swipeStartRef.current = null;
 
-    if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+    if (!isMinseokPhone && Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
       blockNextClickRef.current = true;
       if (dx < 0 && page === 0) setPage(1);
       if (dx > 0 && page === 1) setPage(0);
@@ -107,12 +137,93 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </span>
           )}
         </div>
-        <span className="mt-1 w-full truncate text-center text-[11px] font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+        <span
+          className={`mt-1 w-full truncate text-center text-[11px] font-medium ${
+            isMinseokPhone
+              ? 'font-semibold text-slate-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)]'
+              : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]'
+          }`}
+        >
           {app.label}
         </span>
       </button>
     );
   };
+
+  if (isMinseokPhone) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex h-full flex-col justify-between pt-3 pb-2 select-none"
+      >
+        {/* Single-Page Light Aesthetic Home Screen (No giant calendar, no mail/journal/dossier/voice memos) */}
+        <div className="flex flex-1 flex-col px-5 pt-2">
+          <div className="grid grid-cols-4 gap-x-3">
+            {MINSEOK_ROW_1_APPS.map((app) => renderGridIcon(app))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-4 gap-x-3">
+            {MINSEOK_ROW_2_APPS.map((app) => renderGridIcon(app))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-4 gap-x-3">
+            {MINSEOK_GAMES.map((game) => (
+              <button
+                key={game.id}
+                type="button"
+                onClick={() => onOpenGame?.(game.label)}
+                className="group relative flex flex-col items-center transition-transform active:scale-90"
+              >
+                <GameAppIcon id={game.id} size={54} />
+                <span className="mt-1 w-full truncate text-center text-[11px] font-semibold text-slate-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)]">
+                  {game.label}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="flex-1" />
+        </div>
+
+        <div className="flex flex-col items-center gap-2.5 px-3">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-white/85 bg-white/75 px-3.5 py-1 text-[12px] font-medium text-slate-800 shadow-xs backdrop-blur-md transition-colors hover:bg-white/90 active:scale-95"
+          >
+            <Search className="h-3 w-3 text-slate-700" />
+            <span>Search</span>
+          </button>
+
+          <div className="flex w-full items-center justify-evenly rounded-[30px] border border-white/85 bg-white/70 px-4 py-3 shadow-sm backdrop-blur-2xl">
+            {DOCK_APPS.map((id) => {
+              const badge = id === 'whatsapp' ? unreadWhatsappCount : 0;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onOpenApp(id)}
+                  aria-label={`Open ${id}`}
+                  className="relative transition-transform active:scale-90"
+                >
+                  <AppIcon id={id} size={56} />
+                  {badge > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#ff3b30] px-1 text-[11px] font-bold text-white shadow">
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="h-[5px] w-[134px] rounded-full bg-slate-900/75" />
+        </div>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div

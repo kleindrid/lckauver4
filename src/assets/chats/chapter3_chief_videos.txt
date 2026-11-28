@@ -12,18 +12,18 @@ unread: 2
 sender: them
 time: 21:05
 initial: true
-text: Sanghyeok, one last update before you turn in. Dohyeon just came by the precinct and turned over raw party video files—along with Lee Minhyung's phone.
+text: Sanghyeok, one last update before you turn in. Dohyeon just came by the precinct and turned over Minhyung's camera—which had been left inside his house when Minhyung stepped out—along with other party recordings, and told us what he thinks the passcode might be for Lee Minhyung's locked phone recovered at the crime scene.
 
 ---
 sender: them
 time: 21:05
 initial: true
-text: Dohyeon told us Minhyung was filming all over the party for his channel—meaning he could have caught his own killer on tape. I'm taking the footage home tonight to watch every frame myself and end this once and for all.
+text: Dohyeon said Minhyung was filming inside the house for his channel before heading out, though his phone from the scene is still locked. I'm taking the camera, the party recordings, and Minhyung's locked phone home tonight to try the passcode and review every clip myself.
 
 ---
 sender: me
 time: 21:06
-text: Understood, Lieutenant. Call me the second you identify anyone.
+text: Understood, Lieutenant. Call me the second you manage to unlock his phone or spot anyone.
 
 ---
 sender: them

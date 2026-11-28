@@ -6,8 +6,8 @@ Chapter: 8
 Badge: 304
 Community: university
 Time: 4m
-Likes: 186
-Reposts: 42
+Likes: 5
+Reposts: 3
 Image: none
 Text: Right behind our own campus woods during a livestream. Even if those two were vultures, seeing police pull body bags out from behind Gyeong-gwan makes my stomach turn. Bolt your dorm doors right now.
 Comments:
@@ -19,19 +19,18 @@ Chapter: 1, 2, 3, 4
 Badge: 304
 Community: university
 Time: 2h
-Likes: 6
-Reposts: 9
+Likes: 5
+Reposts: 2
 Image: none
 Text: Locking my door right now. Why is nobody leaving this city yet?? Five people just died.
-
 
 ---
 Chapter: 4
 Badge: 304
 Community: university
 Time: 18m
-Likes: 94
-Reposts: 21
+Likes: 5
+Reposts: 4
 Image: none
 Text: Minhyung from our dorm and now the police lieutenant and his wife... I am packing my bags today. Nobody is safe if we stay here.
 
@@ -40,7 +39,7 @@ Chapter: 1, 2, 3, 4, 5, 6
 Badge: 304
 Community: university
 Time: 3d
-Likes: 7
+Likes: 5
 Reposts: 1
 Image: none
 Text: My algorithms code compiled with zero errors on the first run and now I'm genuinely terrified I forgot to save the right file or broke the entire repo.
@@ -52,7 +51,7 @@ Chapter: 1, 2, 3, 4, 5, 6
 Badge: 304
 Community: university
 Time: 5d
-Likes: 6
+Likes: 5
 Reposts: 0
 Image: none
 Text: Did I lock the Dorm front gate before walking to Humanities Hall or did I only think about locking it? Walking all the way back up the hill just to check.
@@ -62,8 +61,23 @@ wooje | Wooje | @wooje_z | 5d | Hyung hyung you're gonna wear the lock out lol
 ---
 Chapter: 1, 2, 3, 4, 5, 6
 Time: 9d
-Likes: 5
+Likes: 4
 Reposts: 0
 Image: none
 Text: Three midterms in four days and my heart rate spikes every time my campus email pings.
+Comments:
+wangho | Wangho | @wangho_98 | 9d | Breathe, drink water, and close the inbox after 10 PM.
+moon | Moon | @moon_watch | 9d | Literally watching him refresh Canvas every four minutes across the table.
 
+---
+Chapter: 1, 2, 3, 4, 5, 6
+Badge: 304
+Community: university
+Time: 15d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Someone in Dorm 304 finished the last cup of coffee and put the empty carafe right back on the burner. Naming no names but my eye is twitching.
+Comments:
+minhyung | Lee Minhyung | @minhyung01 | 15d | Wasn't me, I was editing in Lab 2 all morning lol
+sanghyeok | Lee Sanghyeok | @sanghyeok_lee | 15d | I'll grab a fresh bag on my way back from class.

@@ -2,62 +2,79 @@
 # Add new posts separated by ---
 # Drop images in this folder and set Image: filename.jpg (or Image: none)
 
-Chapter: 8
+Chapter: 8, 9
 Time: 5m
-Likes: 312
-Reposts: 47
+Likes: 3
+Reposts: 3
 Image: none
-Text: If anyone is anywhere near the campus treeline or back athletic paths, turn around and get inside a crowded building immediately. This isn't a rumor—the police just sealed off the entire woods edge.
+Text: If anyone is anywhere near the campus treeline or back athletic paths, turn around and get inside a crowded building immediately. The police just sealed off the entire woods edge.
 Comments:
 wooje | Wooje | @wooje_z | 4m | Hyung tell me you're already indoors right now please.
-dohyeon | Dohyeon | @dohyeon_v | 2m | Stay inside and keep your phone on, Wangho.
 
 ---
-Chapter: 4, 5, 6
+Chapter: 8, 9
+Time: 2h
+Likes: 2
+Reposts: 1
+Image: none
+Text: aaaaa <3
+Comments:
+wooje | Wooje | @wooje_z | 9m | what hehe
+
+---
+Chapter: 7, 8, 9
+Time: 2h
+Likes: 1
+Reposts: 1
+Image: none
+Text: I can't stop thinking about him...
+
+---
+Chapter: 4, 5, 6, 7, 8, 9
 Time: 16m
-Likes: 890
-Reposts: 264
+Likes: 2
+Reposts: 2
 Image: none
 Text: The lieutenant had the 2008 files AND the party tapes inside his house, and now both he and his wife are dead. Someone inside this city knows every move the precinct makes.
 Comments:
-dohyeon | Dohyeon | @dohyeon_v | 12m | Careful posting that publicly right now, Wangho. Call me.
+dohyeon | Dohyeon | @dohyeon_v | 12m | Call me.
 wooje | Wooje | @wooje_z | 9m | Hyung please stay inside, don't go out looking by yourself today.
 
 ---
-Chapter: 6
+Chapter: 6, 7, 8, 9
 Time: 12m
-Likes: 430
-Reposts: 48
+Likes: 3
+Reposts: 4
 Image: none
 Text: Walked around the old district block again tonight. Everyone acts like nothing ever happened on these streets, but the dates line up too cleanly to be coincidence.
 Comments:
 jihoon | Jihoon | @jihoonjjjj | 10m | Send me your pin.
 
 ---
-Chapter: 4, 5, 6
+Chapter: 4, 5, 6, 7, 8, 9
 Time: 8m
-Likes: 384
-Reposts: 39
+Likes: 2
+Reposts: 0
 Image: none
 Text: I think I finally found him.
 Comments:
-wooje | Wooje | @wooje_z | 6m | Hyung, pick up my call please. Don't stand out in the Old District alone.
-hyunjun | Hyunjun | @hyunjunchoi | 5m | Wangho answer me on DM.
+wooje | Wooje | @wooje_z | 6m | Don't stand out in the Old District alone.
+hyunjun | Hyunjun | @hyunjunchoi | 5m | hyung answer me on DM.
 
 ---
-Chapter: 6
+Chapter: 6, 7, 8, 9
 Time: 5m
-Likes: 615
-Reposts: 84
+Likes: 1
+Reposts: 1
 Image: none
 Text: Grr I know it's him, just let me prove it.
 Comments:
 dohyeon | Dohyeon | @dohyeon_v | 3m | whats going on?
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
 Time: 3d
-Likes: 9
+Likes: 5
 Reposts: 1
 Image: none
 Text: Passed the old market alley on my walk back from the library and stood there longer than I meant to. Funny how a whole neighborhood moves on while one date stays stuck in your head.
@@ -66,9 +83,19 @@ wooje | Wooje | @wooje_z | 3d | Hyung where are you? Let's get hot stew together
 dohyeon | Dohyeon | @dohyeon_v | 3d | Call me if you want a ride back.
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
+Time: 3d
+Likes: 6
+Reposts: 1
+Image: none
+Text: I met a woman who said she had a son who would be my age today... funny because her son its just the same age my brother would be now. small country
+Comments:
+dohyeon | Dohyeon | @dohyeon_v | 3d | thats deep.
+
+---
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
 Time: 5d
-Likes: 8
+Likes: 2
 Reposts: 0
 Image: none
 Text: Picked up Wooje's cold medicine and left extra snacks on Hyunjun's desk since neither of them remembers to eat during midterms. Ping me if anybody  needs anything from the store.
@@ -77,13 +104,33 @@ hyunjun | Hyunjun | @hyunjunchoi | 5d | Hyung seriously thank you, I didn't even
 wooje | Wooje | @wooje_z | 5d | You're the best hyung ever :( wait up for me after your evening seminar!
 
 ---
-Chapter: 1, 2, 3, 4, 5, 6
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
 Time: 8d
-Likes: 7
+Likes: 5
 Reposts: 0
 Image: none
 Text: Can't sleep again, so I'm finishing the rest of Jihoon's late-night takeaway with him in the courtyard. Glad at least my friends never let a night get too quiet.
 Comments:
 jihoon | Jihoon | @jihoonjjjj | 8d | you literally ate half my dumplings
 
+---
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
+Time: 14d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Made warm honey ginger tea for Wooje and Minseok before their morning exam review. Someone in this friend group has to keep everyone hydrated.
+Comments:
+minseok | Minseok | @minseok_keria | 14d | Best hyung in Gyeong-gwan!! Saved our voices after three hours of reading notes!
+wooje | Wooje | @wooje_z | 14d | Still got a thermos left in my bag hehe thank you hyung!!
 
+---
+Chapter: 1, 2, 3, 4, 5, 6, 7, 8, 9
+Time: 21d
+Likes: 4
+Reposts: 0
+Image: none
+Text: Found an old bookstore tucked behind Seongnam Station with dusty 2000s paperbacks stacked to the ceiling. Could stay in places like that all afternoon.
+Comments:
+dohyeon | Dohyeon | @dohyeon_v | 21d | Text me next time you head down there, I'll buy you dinner after.
+sanghyeok | Lee Sanghyeok | @sanghyeok_lee | 21d | Quiet corners like that are rare around here.

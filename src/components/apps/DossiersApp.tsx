@@ -95,7 +95,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
           {/* Subject Header */}
           <div className="border-b border-white/10 pb-4">
             <div className="flex items-center justify-between gap-2">
-              <h1 className="truncate text-[18px] font-bold text-white">
+              <h1 className="font-special-elite truncate text-[18px] text-white">
                 {selected.name}
               </h1>
               <span
@@ -116,7 +116,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
           {/* Structured Police Sections */}
           <div className="mt-4 space-y-4">
             <section className="rounded-xl border border-white/10 bg-[#121823] p-3.5">
-              <h2 className="text-[11px] font-bold tracking-[0.12em] text-blue-400 uppercase">
+              <h2 className="font-special-elite text-[11.5px] tracking-[0.1em] text-blue-400 uppercase">
                 Stated Alibi
               </h2>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-100">
@@ -125,7 +125,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
             </section>
 
             <section className="rounded-xl border border-white/10 bg-[#121823] p-3.5">
-              <h2 className="text-[11px] font-bold tracking-[0.12em] text-zinc-400 uppercase">
+              <h2 className="font-special-elite text-[11.5px] tracking-[0.1em] text-zinc-400 uppercase">
                 Precinct Questioning Summary
               </h2>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-200">
@@ -134,7 +134,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
             </section>
 
             <section className="rounded-xl border border-white/10 bg-[#121823] p-3.5">
-              <h2 className="text-[11px] font-bold tracking-[0.12em] text-amber-400 uppercase">
+              <h2 className="font-special-elite text-[11.5px] tracking-[0.1em] text-amber-400 uppercase">
                 Detective Sanghyeok Notes
               </h2>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-200">
@@ -144,7 +144,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
 
             {selected.updates.length > 0 && (
               <section className="border-t border-white/10 pt-3">
-                <h2 className="mb-2.5 text-[11px] font-bold tracking-[0.12em] text-red-400 uppercase">
+                <h2 className="font-special-elite mb-2.5 text-[11.5px] tracking-[0.1em] text-red-400 uppercase">
                   Active Updates & Cross-Checks
                 </h2>
                 <div className="space-y-2.5">
@@ -154,7 +154,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
                       className="rounded-xl border border-white/10 bg-[#171d29] p-3.5"
                     >
                       <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                        <span className="font-semibold text-white">
+                        <span className="font-special-elite text-white">
                           {upd.title}
                         </span>
                         <span className="shrink-0 text-zinc-400 tabular-nums">
@@ -185,7 +185,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
               <Shield className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-[19px] font-bold tracking-tight text-white">
+              <h1 className="font-special-elite text-[19px] tracking-tight text-white">
                 Case Files
               </h1>
               <p className="text-[11.5px] text-zinc-400">
@@ -270,7 +270,7 @@ export const DossiersApp: React.FC<DossiersAppProps> = ({
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[14.5px] font-semibold text-white">
+                  <span className="font-special-elite truncate text-[14.5px] text-white">
                     {dossier.name}
                   </span>
                   <span

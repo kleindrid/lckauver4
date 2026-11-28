@@ -27,17 +27,12 @@ import {
   WhatsAppMessage,
 } from '../types/phone';
 import jihoonDinnerImg from '../assets/images/jihoon_suhwan_dinner_1795549583832.jpg';
-import dormDeskRamenImg from '../assets/images/dorm_desk_ramen_1795458710161.jpg';
-import dormHallwayNightImg from '../assets/images/dorm_hallway_night_1795458710991.jpg';
-import dormWindowStreetImg from '../assets/images/dorm_window_street_1795458710655.jpg';
-import dormKitchenNightImg from '../assets/images/dorm_kitchen_night_1795458711193.jpg';
 import { resolveAssetUrl } from '../utils/assets';
 import {
   loadChatsForChapter,
   loadComposeMailById,
   loadDossiersForState,
   loadEmailById,
-  loadGalleryFolderPhotos,
   loadInitialMails,
   loadJournalAddendumById,
   loadJournalByChapterList,
@@ -160,6 +155,15 @@ export const CHAPTERS: ChapterInfo[] = [
     subtitle: 'Wednesday, October 28 · Morning · Unlocked',
     summary:
       'After reviewing overnight CCTV footage at the precinct until sunrise, Sanghyeok logs every timeline gap in his journal before morning messages and breaking campus news shatter the day.',
+    unlocked: true,
+  },
+  {
+    id: 9,
+    code: 'Chapter 09',
+    title: 'Day 09 — Dormitory Watch',
+    subtitle: 'Thursday, October 29 · Morning · Unlocked',
+    summary:
+      "Inspector Kang replies with what forensics actually recovered from Lee Minhyung's body—while police guards begin patrolling the campus dormitories outside Dorm 304.",
     unlocked: true,
   },
 ];
@@ -322,13 +326,13 @@ export const CH5_BISTRO_RECORDING_SCRIPT: VoiceRecordingItem =
         id: 'bistro-4',
         speaker: 'Lee Sanghyeok',
         atSeconds: 19,
-        text: "Look at what happened before dawn. Dohyeon handed over party video files and Minhyung's confiscated phone to the Chief Lieutenant—and hours later, the Lieutenant and his wife were murdered at home with every electronic device smashed.",
+        text: "Look at what happened before dawn. Dohyeon handed over Minhyung's camera—left behind inside the house—plus other recordings and a possible passcode for Minhyung's locked phone found at the scene. Hours later, the Lieutenant and his wife were murdered at home with the locked phone and every drive smashed before anyone could access them.",
       },
       {
         id: 'bistro-5',
         speaker: 'Han Wangho',
         atSeconds: 26,
-        text: "Whoever struck his house knew the exact hour he planned to watch those drives. Even the 2008 rabbit costume wasn't broken out of the evidence vault—an internal officer badge cleared that vault door at 01:12 AM the night AllStar died.",
+        text: "Whoever struck his house knew the exact hour he planned to inspect those drives and try unlocking that phone. Even the 2008 rabbit costume wasn't broken out of the evidence vault—an internal officer badge cleared that vault door at 01:12 AM the night AllStar died.",
       },
       {
         id: 'bistro-6',
@@ -346,25 +350,25 @@ export const CH5_BISTRO_RECORDING_SCRIPT: VoiceRecordingItem =
         id: 'bistro-8',
         speaker: 'Lee Sanghyeok',
         atSeconds: 47,
-        text: "Wait—if Minhyung really was filming everything for his YouTube channel, could a copy of the party footage have survived somewhere outside the Chief Lieutenant's house?",
+        text: "No one ever got past the lock screen on Minhyung's phone before it was destroyed, and the camera only had what he filmed inside the house. Do you actually have a lead on who's behind this?",
       },
       {
         id: 'bistro-9',
         speaker: 'Han Wangho',
         atSeconds: 53,
-        text: "Yes. Minhyung set his phone to auto-sync raw clips to an unlisted cloud draft folder whenever he hit Wi-Fi or mobile data. I pulled server logs showing his account uploaded one final video packet at 02:18 AM—right from the woods behind Dohyeon's house.",
+        text: "I've lived in Gyeong-gwan my entire life. I know almost every family in this town, and I can vouch for whose bloodlines and ties are genuine and who suddenly showed up with no family links anywhere, or is actively hiding where they came from.",
       },
       {
         id: 'bistro-10',
-        speaker: 'Lee Sanghyeok',
+        speaker: 'Han Wangho',
         atSeconds: 60,
-        text: "At 02:18 AM?! Then Minhyung caught his killer on video moments before he died. Who besides Dohyeon knew where to find that backup—or had access to Minhyung's login?",
+        text: "Also, you should go after Kim Hyukkyu. He lost his mother and older sister in 2008, and he's never stopped digging into the case. If you press him, he won't hesitate to give you everything he knows.",
       },
       {
         id: 'bistro-11',
-        speaker: 'Han Wangho',
+        speaker: 'Lee Sanghyeok',
         atSeconds: 66,
-        text: "Only two people knew his editing password, plus whoever cornered him near the rear gate. Listen closely, Sanghyeok—there's something critical Inspector Kang kept out of his email about Park Jaehyuck and the missing child from 2008. The boy who survived—",
+        text: "I can't just knock on his door and interrogate him. I can't break my cover like that.",
       },
       {
         id: 'bistro-12',
@@ -381,92 +385,9 @@ export const CH5_BISTRO_RECORDING_SCRIPT: VoiceRecordingItem =
     ],
   };
 
-export const LOADED_GALLERY_PHOTOS: PhotoItem[] = loadGalleryFolderPhotos();
+export const LOADED_GALLERY_PHOTOS: PhotoItem[] = [];
 
-export const INITIAL_PHOTOS: PhotoItem[] = [
-  {
-    id: 'dorm-1',
-    title: 'Desk & Ramen Cup — 03:40',
-    date: 'Oct 22 · 03:40',
-    location: 'Dorm 304 · Study Desk',
-    palette: ['#292018', '#523b28', '#8c6b4f'],
-    dataUrl: dormDeskRamenImg,
-    favorite: true,
-    caption:
-      'Messy desk inside Room 304-D with open observation notebooks and an empty ramen cup.',
-    source: 'gallery',
-    folder: 'Dormitory',
-  },
-  {
-    id: 'dorm-2',
-    title: 'Dorm 304 Hallway — 04:00',
-    date: 'Oct 22 · 04:00',
-    location: 'Dorm 304 · 3rd Floor Corridor',
-    palette: ['#18181b', '#27272a', '#3f3f46'],
-    dataUrl: dormHallwayNightImg,
-    favorite: false,
-    caption:
-      'Dimly lit corridor outside Rooms 304-A, 304-B, and 304-C before dawn.',
-    source: 'gallery',
-    folder: 'Dormitory',
-  },
-  {
-    id: 'dorm-3',
-    title: 'Window View · Seongnam-ro',
-    date: 'Oct 22 · 03:52',
-    location: 'Dorm 304 · East Window',
-    palette: ['#0f172a', '#1e293b', '#475569'],
-    dataUrl: dormWindowStreetImg,
-    favorite: false,
-    caption:
-      'Looking out through half-open blinds onto the quiet street below Dorm 304.',
-    source: 'gallery',
-    folder: 'Dormitory',
-  },
-  {
-    id: 'dorm-4',
-    title: 'Shared Kitchen Counter',
-    date: 'Oct 22 · 03:30',
-    location: 'Dorm 304 · Common Kitchen',
-    palette: ['#1c1917', '#292524', '#57534e'],
-    dataUrl: dormKitchenNightImg,
-    favorite: false,
-    caption:
-      'Black coffee mug left on the shared counter near the electric kettle.',
-    source: 'gallery',
-    folder: 'Dormitory',
-  },
-  {
-    id: 'p1',
-    title: 'Dorm 304 Exterior',
-    date: 'Oct 22 · 13:15',
-    location: 'Seongnam-ro 304 · Gyeong-gwan',
-    palette: ['#1e1b4b', '#334155', '#64748b'],
-    favorite: true,
-    caption: 'Move-in reference photo taken under student cover.',
-    source: 'system',
-  },
-  {
-    id: 'p2',
-    title: 'Student ID Card',
-    date: 'Oct 21 · 18:00',
-    location: 'Gyeong-gwan University',
-    palette: ['#0f172a', '#1d4ed8', '#60a5fa'],
-    favorite: false,
-    caption: 'Undercover credential — Lee Sanghyeok, transfer student.',
-    source: 'system',
-  },
-  {
-    id: 'p3',
-    title: 'Precinct Safety Advisory',
-    date: 'Oct 22 · 16:05',
-    location: 'Downtown Gyeong-gwan',
-    palette: ['#450a0a', '#991b1b', '#f87171'],
-    favorite: false,
-    caption: 'Posted hours after the AllStar rehearsal garage fire.',
-    source: 'system',
-  },
-];
+export const INITIAL_PHOTOS: PhotoItem[] = [];
 
 export const INITIAL_MAILS: MailItem[] = loadInitialMails();
 
@@ -533,7 +454,7 @@ const FALLBACK_JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] = 
     entry: {
       id: 'j4',
       title: 'Day 04 — Blackout at Dawn',
-      body: 'The Chief Lieutenant and his wife were assassinated in their home before dawn, and every electronic device—including the party footage Dohyeon submitted and Minhyung’s phone—was smashed to pieces. My precinct lifeline is gone. Hyunjun is ready to flee Dorm 304, but his testimony leaves clear leads: Siwoo followed Minhyung all night at the party, and classmate Ryu Minseok was always seen with him.',
+      body: 'The Chief Lieutenant and his wife were assassinated in their home before dawn, and every electronic device—including Minhyung’s still-locked phone recovered at the crime scene and the camera he left inside the house that Dohyeon handed over alongside other recordings and a possible passcode—was smashed to pieces before anyone ever had access to the videos on his phone. My precinct lifeline is gone. Hyunjun is ready to flee Dorm 304, but his testimony leaves clear leads: Siwoo followed Minhyung all night at the party, and classmate Ryu Minseok was always seen with him.',
       date: 'Sunday, Oct 25',
       mood: 'Urgent',
     },
@@ -577,7 +498,9 @@ const JOURNAL_BY_CHAPTER: { chapter: number; entry: JournalEntry }[] =
     : FALLBACK_JOURNAL_BY_CHAPTER;
 
 export function getJournalForChapter(chapterId: number): JournalEntry[] {
-  return JOURNAL_BY_CHAPTER.filter((item) => item.chapter <= chapterId).map((item) => {
+  const baseEntries = JOURNAL_BY_CHAPTER.filter(
+    (item) => item.chapter <= chapterId
+  ).map((item) => {
     if (item.chapter === 7 && chapterId >= 8) {
       return {
         ...item.entry,
@@ -607,6 +530,31 @@ export function getJournalForChapter(chapterId: number): JournalEntry[] {
     }
     return item.entry;
   });
+
+  if (chapterId >= 9) {
+    const fullCh8Body = [
+      `${CH8_JOURNAL_SCRIPT.prefilledText}${CH8_JOURNAL_SCRIPT.typedText}`.trim(),
+      CH8_JOURNAL_AFTER_MINSEOK_ADDENDUM,
+      CH8_JOURNAL_AFTER_TWINSKULLS_ADDENDUM,
+      CH8_JOURNAL_AFTER_MOON_ADDENDUM,
+      CH8_JOURNAL_AFTER_KANG_KEYS_MAIL_ADDENDUM,
+      CH8_JOURNAL_AFTER_WANGHO_FINAL_ADDENDUM,
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    const j8Entry: JournalEntry = {
+      id: CH8_JOURNAL_SCRIPT.id,
+      title: CH8_JOURNAL_SCRIPT.title,
+      date: CH8_JOURNAL_SCRIPT.date,
+      mood: CH8_JOURNAL_SCRIPT.mood,
+      body: fullCh8Body,
+    };
+
+    return [j8Entry, ...baseEntries];
+  }
+
+  return baseEntries;
 }
 
 export const INITIAL_JOURNAL: JournalEntry[] = getJournalForChapter(1);
@@ -1063,7 +1011,7 @@ export const CH7_MINSEOK_IG_DM_OPENING: DirectMessageItem[] = [
     id: 'ms-ch7-open-2',
     sender: 'them',
     time: '16:00',
-    text: "A lot of awful things happened since Sunday night and honestly I'm still really shaken up.",
+    text: "A lot of awful things happened.",
   },
   {
     id: 'ms-ch7-open-3',
@@ -1078,21 +1026,21 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-1',
     sender: 'me',
     time: '16:02',
-    text: "Hey Minseok, please don't apologize at all. Take all the time you need—I wasn't super close to Minhyung since I only lived in the dorm with him for about a month, and even if he could be a little full of himself sometimes, he was genuinely a good, kind person. I know his things belong with people who actually cared about him.",
+    text: "Hey Minseok, don't apologize at all. Take all the time you need. I wasn't super close to Minhyung since I only lived in the dorm with him for about a month, and even if he could be a little full of himself sometimes, he was genuinely a good, kind person. I know his things belong with people who actually cared about him.",
   },
   {
     id: 'ms-ch7-2',
     sender: 'them',
     time: '16:03',
     delayMs: 7200,
-    text: "He really could be a showoff sometimes, yeah... thank you for saying that. It feels good hearing someone talk about him like he was still just himself.",
+    text: "He really could be a showoff sometimes, yeah... thank you for saying that.",
   },
   {
     id: 'ms-ch7-3',
     sender: 'them',
     time: '16:03',
     delayMs: 7600,
-    text: "I'm just terrified right now, Sanghyeok. I had to go down to the police station earlier today, and instead of just helping me, the officers actually started suspecting me.",
+    text: "I had to go down to the police station earlier today, and instead of just helping me, the officers actually started suspecting me.",
   },
   {
     id: 'ms-ch7-4',
@@ -1112,27 +1060,27 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     sender: 'them',
     time: '16:05',
     delayMs: 8200,
-    text: "I was kidnapped by the killer, Sanghyeok. He took me out to some ruined house, and he murdered Kwanghee right in front of me.",
+    text: "I was kidnapped by the killer, He took me out to some ruined house, and he murdered my friend right in front of me.",
   },
   {
     id: 'ms-ch7-7',
     sender: 'them',
     time: '16:06',
     delayMs: 9200,
-    text: "I escaped and spent the whole night lost in the woods... bruised, freezing, completely hurt. I walked more than 20 km on foot thinking I was going to die out there in those trees before I finally stumbled onto the road and kept walking all the way back toward town.",
+    text: "I escaped and spent the whole night lost in the woods. I walked more than 20 km on foot thinking I was going to die out there in those trees before I finally stumbled onto the road and kept walking all the way back toward town.",
   },
   {
     id: 'ms-ch7-8',
     sender: 'them',
     time: '16:06',
     delayMs: 7600,
-    text: "I ran as far as I possibly could because I was so terrified of getting anywhere near the house or the city while the killer might still be waiting there.",
+    text: "I was terrified of getting anywhere near the house or the city while the killer might still be waiting there.",
   },
   {
     id: 'ms-ch7-9',
     sender: 'me',
     time: '16:07',
-    text: "Minseok... I'm so sorry you had to go through something that horrific. You survived an impossible night and made it back—please breathe, you don't have to carry all of that by yourself right now.",
+    text: "I'm so sorry you had to go through something that horrific. You survived an impossible night and made it back.",
   },
   {
     id: 'ms-ch7-10',
@@ -1152,14 +1100,14 @@ export const CH7_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch7-12',
     sender: 'me',
     time: '16:09',
-    text: "Listen, I'm here to help however I can. You can stay with me at the dorm if you don't want to be alone in that house tonight... though honestly, I don't think anywhere in town is truly safe right now. I don't want to lie to you and promise you'll be completely safe here, but wherever you feel even a little better, that's okay with me.",
+    text: "I'm here to help however I can. You can stay at the dorm if you don't want to be alone in that house tonight... though honestly, I don't think anywhere in town is truly safe right now. I don't want to lie to you and promise you'll be completely safe here, but wherever you feel even a little better, that's okay with me.",
   },
   {
     id: 'ms-ch7-13',
     sender: 'them',
     time: '16:10',
     delayMs: 6800,
-    text: "I appreciate your honesty more than empty promises. Thank you, Sanghyeok... let me pull myself together and text you once I know what I'm going to do tonight.",
+    text: "Thanks, I'm going to think about it, see you later....",
   },
 ];
 
@@ -1402,7 +1350,7 @@ export const CH8_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
     id: 'ms-ch8-1',
     sender: 'me',
     time: '08:16',
-    text: "Of course, Minseok. I'm already packing up—I can definitely carry some of Minhyung's things over to campus for you today.",
+    text: "Of course",
   },
   {
     id: 'ms-ch8-2',
@@ -1536,13 +1484,350 @@ export const CH8_KANG_KEYS_MAIL_SCRIPT: MailScriptedCompose =
     id: 'ch8-mail-kang-dorm-keys',
     to: 'kang.minhyeok@ggpd.gov.kr',
     subject: 'Urgent Question: Lee Minhyung Crime Scene & Dorm 304 Keys',
-    time: '20:02',
+    time: '22:02',
     body: '',
   };
 
 export const CH8_JOURNAL_AFTER_KANG_KEYS_MAIL_ADDENDUM =
   loadJournalAddendumById('ch8_kang_keys_mail') ??
-  "Update (20:02): Woke up around 8 PM on the dorm sofa thinking back to what Moon said—claiming the killer has been visiting Dorm 304. I emailed Inspector Kang right away to ask whether police recovered Minhyung's dorm keys at the site where his body was found. If the keys weren't there, the killer could have stolen them straight off Minhyung to enter the dorm freely.";
+  "Update (22:02): Woke up around 10 PM in my bedroom at Dorm 304 thinking back to what Moon said—claiming the killer has been visiting our dorm. I emailed Inspector Kang right away to ask whether police recovered Minhyung's dorm keys at the site where his body was found. If the keys weren't there, the killer could have stolen them straight off Minhyung to enter Dorm 304 freely.";
+
+const CH8_WANGHO_FINAL_FALLBACK_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'ch8-wf-1',
+    sender: 'me',
+    time: '22:04',
+    text: 'Hey, are you still awake? Can we talk for a minute?',
+  },
+  {
+    id: 'ch8-wf-2',
+    sender: 'them',
+    time: '22:04',
+    delayMs: 1800,
+    text: 'Hey, yeah I am awake.',
+  },
+  {
+    id: 'ch8-wf-3',
+    sender: 'them',
+    time: '22:04',
+    delayMs: 2200,
+    text: 'Actually, I really wanted to talk too. I needed someone to vent to.',
+  },
+  {
+    id: 'ch8-wf-4',
+    sender: 'me',
+    time: '22:05',
+    text: 'Did Geumjae’s DNA test results come back yet?',
+  },
+  {
+    id: 'ch8-wf-5',
+    sender: 'them',
+    time: '22:05',
+    delayMs: 2200,
+    text: 'Not yet, still waiting on the lab.',
+  },
+  {
+    id: 'ch8-wf-6',
+    sender: 'them',
+    time: '22:05',
+    delayMs: 2800,
+    text: 'But something happened to me earlier today.',
+  },
+  {
+    id: 'ch8-wf-7',
+    sender: 'them',
+    time: '22:05',
+    delayMs: 3200,
+    text: 'I went out to the market to grab some groceries, and on my way walking back home... I got mugged by some guy.',
+  },
+  {
+    id: 'ch8-wf-8',
+    sender: 'them',
+    time: '22:06',
+    delayMs: 3400,
+    text: 'I could tell he was a young guy from his voice and the way he carried himself, though I couldn’t see his face properly. Still, I swear I’ve seen those eyes before—I’m almost positive he’s someone from our college.',
+  },
+  {
+    id: 'ch8-wf-9',
+    sender: 'me',
+    time: '22:06',
+    text: 'What?! Oh my god, Wangho... are you okay? Did he hurt you?',
+  },
+  {
+    id: 'ch8-wf-10',
+    sender: 'them',
+    time: '22:06',
+    delayMs: 2600,
+    text: 'Yeah, I’m okay, I didn’t get hurt.',
+  },
+  {
+    id: 'ch8-wf-11',
+    sender: 'them',
+    time: '22:07',
+    delayMs: 3000,
+    text: 'He only took my watch and a few pieces of jewelry and accessories. He didn’t even want my phone or wallet—just the accessories.',
+  },
+  {
+    id: 'ch8-wf-12',
+    sender: 'them',
+    time: '22:07',
+    delayMs: 3200,
+    text: 'Honestly I think he must’ve been desperate for quick money. He didn’t even have a real weapon, just a kitchen knife. It scared the hell out of me though.',
+  },
+  {
+    id: 'ch8-wf-13',
+    sender: 'them',
+    time: '22:07',
+    delayMs: 2400,
+    text: 'Still, I’ve got my phone and all my documents on me, so I’m fine.',
+  },
+  {
+    id: 'ch8-wf-14',
+    sender: 'me',
+    time: '22:08',
+    text: 'Did you go to the police to report it?',
+  },
+  {
+    id: 'ch8-wf-15',
+    sender: 'them',
+    time: '22:08',
+    delayMs: 2600,
+    text: 'No... I was scared to go, and it’s already late anyway. I don’t even know what to think right now.',
+  },
+  {
+    id: 'ch8-wf-16',
+    sender: 'me',
+    time: '22:08',
+    text: 'Even if he looked desperate for money, you should still report it to the police.',
+  },
+  {
+    id: 'ch8-wf-17',
+    sender: 'them',
+    time: '22:09',
+    delayMs: 3000,
+    text: 'I really don’t want to deal with the police right now over just a watch and some accessories.',
+  },
+  {
+    id: 'ch8-wf-18',
+    sender: 'them',
+    time: '22:09',
+    delayMs: 3000,
+    text: 'I just want a little peace while waiting for the DNA test results to come back... and honestly, I’m terrified of that killer breaking into my house.',
+  },
+  {
+    id: 'ch8-wf-19',
+    sender: 'me',
+    time: '22:10',
+    text: 'I understand. I promise I’m going to do everything I can so things work out.',
+  },
+  {
+    id: 'ch8-wf-20',
+    sender: 'them',
+    time: '22:10',
+    delayMs: 2100,
+    text: 'I really hope so, Sanghyeok.',
+  },
+  {
+    id: 'ch8-wf-21',
+    sender: 'me',
+    time: '22:10',
+    text: 'Are you really okay right now?',
+  },
+  {
+    id: 'ch8-wf-22',
+    sender: 'them',
+    time: '22:11',
+    delayMs: 2600,
+    text: 'Yeah, I’m okay. Look—I’m safe at home.',
+    imageUrl: resolveAssetUrl('/assets/aistudio/image_feced896.png'),
+  },
+  {
+    id: 'ch8-wf-23',
+    sender: 'me',
+    time: '22:11',
+    text: 'Seeing you safe at home makes me feel a lot better.',
+  },
+  {
+    id: 'ch8-wf-24',
+    sender: 'them',
+    time: '22:11',
+    delayMs: 2400,
+    text: 'Wait—did something happen on your end tonight? You sounded tense when you texted.',
+  },
+  {
+    id: 'ch8-wf-25',
+    sender: 'me',
+    time: '22:12',
+    text: 'It’s nothing specific, just stressed out with everything going on lately. Tomorrow’s another day—I’ll feel better once I get back to work and my routine.',
+  },
+  {
+    id: 'ch8-wf-26',
+    sender: 'them',
+    time: '22:12',
+    delayMs: 2400,
+    text: 'Okay... get some rest tonight, alright? Good night, Sanghyeok.',
+  },
+  {
+    id: 'ch8-wf-27',
+    sender: 'me',
+    time: '22:12',
+    text: 'Good night, Wangho. Lock up tight and rest well.',
+  },
+];
+
+export const CH8_WANGHO_FINAL_SCRIPT: ScriptedChatStep[] =
+  getTriggeredChatForChapter(8, 'unknown', 'ch8_wangho_final')?.script ??
+  CH8_WANGHO_FINAL_FALLBACK_SCRIPT;
+
+export const CH8_JOURNAL_AFTER_WANGHO_FINAL_ADDENDUM =
+  loadJournalAddendumById('ch8_wangho_final') ??
+  "Update (22:12): Needing someone to talk to after sending that email, I messaged Wangho on WhatsApp. Geumjae's DNA results aren't out yet, and Wangho admitted he was mugged earlier today walking back from the market by a young guy with a kitchen knife who only took his watch and accessories—leaving his phone and ID, though Wangho swears he recognized those eyes from campus. He's too afraid of drawing police attention right now and just wants peace until the test returns, terrified the killer might break into his house. I promised to do everything I can so things work out, got a quick photo from him confirming he's safe at home, blamed my own tension on campus stress, and wished him good night before turning in.";
+
+export const CH9_KANG_KEYS_REPLY_MAIL: MailItem =
+  loadEmailById('ch9-kang-keys-reply-mail', resolveEmailRecording) ?? {
+    id: 'ch9-kang-keys-reply-mail',
+    from: 'Inspector Kang Minhyeok · GGPD',
+    email: 'kang.minhyeok@ggpd.gov.kr',
+    subject: 'Re: Urgent Question: Lee Minhyung Crime Scene & Dorm 304 Keys',
+    preview:
+      "Only Minhyung's phone was found hidden inside an inner coat pocket—no dorm keys or other items are listed on the scene reports.",
+    body: `Officer Lee Sanghyeok,\n\nI reviewed the crime scene property log and forensics inventory from Lee Minhyung's case first thing this morning.\n\nThe only item recovered on Minhyung's body was his cell phone—it was well hidden inside an inner pocket of his coat, almost as if he knew he was going to be attacked and tried to keep it concealed. There is no mention of dorm keys or any other objects anywhere in the reports.\n\nYou make a very good point. If his Dorm 304 keys weren't at the scene, the killer could have taken them straight off him. Also, the police are already aware of Moon Hyeonjun's report from yesterday, and extra security measures have been set around the college dormitories starting this morning.\n\nStay alert and watch your back inside the dorm.\n\nInspector Kang Minhyeok\nSpecial Investigation Unit · Gyeong-gwan`,
+    time: '08:35',
+    unread: true,
+  };
+
+export const CH9_HYUNJUN_GUARDS_FALLBACK_OPENING: WhatsAppMessage[] = [
+  {
+    id: 'ch9-hj-guards-open-1',
+    sender: 'them',
+    time: '08:37',
+    text: 'Did you see?',
+  },
+];
+
+export const CH9_HYUNJUN_GUARDS_FALLBACK_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'ch9-hj-guards-1',
+    sender: 'me',
+    time: '08:37',
+    text: 'What?',
+  },
+  {
+    id: 'ch9-hj-guards-2',
+    sender: 'them',
+    time: '08:38',
+    delayMs: 2800,
+    text: "Apparently the police sent guards to watch over the college dorms. They're patrolling all the blocks, especially ours... these guys creep me out.",
+  },
+  {
+    id: 'ch9-hj-guards-3',
+    sender: 'me',
+    time: '08:38',
+    text: 'You should feel safer now.',
+  },
+  {
+    id: 'ch9-hj-guards-4',
+    sender: 'them',
+    time: '08:39',
+    delayMs: 2600,
+    text: "Honestly, I feel like I'm being watched all day.",
+  },
+];
+
+export const CH9_JOURNAL_ENTRY: JournalEntry =
+  loadJournalEntryById('j9') ?? {
+    id: 'j9',
+    title: 'Day 09 — Dormitory Watch',
+    date: 'Thursday, Oct 29',
+    mood: 'Alert',
+    body: "Inspector Kang replied to my email this morning after checking the property log from Lee Minhyung's crime scene. The only item found on Minhyung's body was his cell phone, tucked deep inside an inner pocket of his coat—almost as if he knew he was going to be attacked. There was no mention of his Dorm 304 keys or any other belongings on the reports. Kang agreed my concern is valid and confirmed the police are already aware of Moon Hyeonjun's report from yesterday.",
+  };
+
+export const CH9_JOURNAL_AFTER_HYUNJUN_GUARDS_ADDENDUM =
+  loadJournalAddendumById('ch9_hyunjun_guards') ??
+  "Update (08:39): As soon as I closed Kang's email, Hyunjun messaged me on WhatsApp asking if I saw the police guards stationed around the college dorms—especially patrolling our block. Told him he should feel safer now, though he admitted they creep him out and make him feel like he's being watched all day.";
+
+export const CH9_MINSEOK_IG_DM_OPENING: DirectMessageThread['messages'] = [
+  {
+    id: 'ms-ch9-open-1',
+    sender: 'them',
+    time: '08:41',
+    text: 'Hey Sanghyeok, sorry to bother you again... did you leave the dorm yet?',
+  },
+  {
+    id: 'ms-ch9-open-2',
+    sender: 'them',
+    time: '08:41',
+    text: "If you haven't left yet, could you bring some of Minhyung's clothes for me too?",
+  },
+];
+
+export const CH9_MINSEOK_IG_DM_SCRIPT: ScriptedChatStep[] = [
+  {
+    id: 'ms-ch9-1',
+    sender: 'me',
+    time: '08:42',
+    text: "I'm still at the dorm getting ready to head out. Why clothes—what happened?",
+  },
+  {
+    id: 'ms-ch9-2',
+    sender: 'them',
+    time: '08:42',
+    delayMs: 3000,
+    text: "Minhyung's mom just called me. She said his family can't come pick up his things for now because the city is under quarantine.",
+  },
+  {
+    id: 'ms-ch9-3',
+    sender: 'them',
+    time: '08:43',
+    delayMs: 3600,
+    text: "So the police are probably going to sweep in and seize everything before long... and I want to grab his best things before they take it all.",
+  },
+  {
+    id: 'ms-ch9-4',
+    sender: 'me',
+    time: '08:43',
+    text: "Got it... I'll see what I can pack and bring over to campus for you.",
+  },
+  {
+    id: 'ms-ch9-5',
+    sender: 'me',
+    time: '08:44',
+    text: 'Meet me at the Technology Center library, okay?',
+  },
+  {
+    id: 'ms-ch9-6',
+    sender: 'them',
+    time: '08:44',
+    delayMs: 2600,
+    text: "Thank you so much, Sanghyeok. I'll head over to the Technology Center library and wait for you there.",
+  },
+];
+
+export const CH9_JOURNAL_AFTER_MINSEOK_DM_ADDENDUM =
+  loadJournalAddendumById('ch9_minseok_dm') ??
+  "Update (08:44): Right after talking with Hyunjun, Minseok DMed me on Instagram asking if I'd left Dorm 304 yet and if I could grab some of Minhyung's clothes too—claiming Minhyung's mom called to say his family can't collect his things during the quarantine and worried police will confiscate everything soon. Told him I'll see what I can bring to campus and set our meeting spot at the Technology Center library.";
+
+export const CH9_LIBRARY_RIDE_NARRATION_MEMO: NarrationMemoItem =
+  loadNarrationMemo('narration-ch9-library-ride') ?? {
+    id: 'narration-ch9-library-ride',
+    chapter: 9,
+    title: 'Technology Center — The Unlocked Phone',
+    location: "GGU Library & Minseok's Neighborhood",
+    dateTime: 'Thu, Oct 29 · 12:00',
+    summary:
+      "At noon, Sanghyeok brings Minhyung's bag to the library, glimpses Jaehyuk leaving a terminal displaying a medical article, and drives Minseok home—where Minseok rushes into a minimarket and leaves his unlocked phone on the passenger seat.",
+    beats: [],
+  };
+
+export const CH9_LIBRARY_RIDE_SUBTITLES: BlackScreenSubtitleBeat[] =
+  CH9_LIBRARY_RIDE_NARRATION_MEMO.beats;
+
+export const CH9_JOURNAL_AFTER_LIBRARY_RIDE_ADDENDUM =
+  loadJournalAddendumById('ch9_library_ride') ??
+  "Update (12:24): Drove to campus at noon with Minhyung's belongings. Inside the central library, I spotted Jaehyuk hurrying away from a research terminal still displaying a medical article before Minseok called out to me. I handed over Minhyung's bag at the car and agreed to drive Minseok home. On the way, his flat composure struck a nerve—he brushed off Kwanghee's death, called himself dissociated on autopilot, and claimed he trusts me because he's the only survivor who saw the killer face-to-face and knows Kwanghee is dead even without a body. When he ran into a corner minimarket near his place, he left his unlocked phone right on the passenger seat. With Kyu I already have leads, but on Jihoon—caught at McDonald's during the crime window—I have almost nothing. I picked up Minseok's phone and rolled up the windows.";
+
+
 
 const CALL_LOGS_BY_CHAPTER: { chapter: number; log: CallLogItem }[] = [
   {
@@ -1661,9 +1946,9 @@ const BASE_CHARACTER_ACCOUNTS: CharacterAccount[] = [
     name: 'Wangho',
     xHandle: '@wangho_98',
     igHandle: 'wangho.han',
-    bio: '28. Business Administration | hanwh98@gmail.com',
+    bio: '28. Business Administration |',
     followers: '1,420',
-    following: '84',
+    following: '849',
     avatarPalette: ['#4338ca', '#1e1b4b'],
   },
   {
@@ -1761,7 +2046,7 @@ const BASE_CHARACTER_ACCOUNTS: CharacterAccount[] = [
     name: 'Lee Sanghyeok',
     xHandle: '@sanghyeok_lee',
     igHandle: 'lee.sanghyeok',
-    bio: '96',
+    bio: 'hi :)',
     followers: '94',
     following: '38',
     avatarPalette: ['#27272a', '#09090b'],
@@ -1914,4 +2199,813 @@ export const INITIAL_ALARMS: AlarmItem[] = [
   { id: 'a1', time: '06:25', label: 'Watch dorm morning routines', enabled: true },
   { id: 'a2', time: '22:00', label: 'Dorm main gate lock check', enabled: true },
   { id: 'a3', time: '23:15', label: 'Hallway perimeter check', enabled: true },
+];
+
+export const MINSEOK_PHONE_CHATS: WhatsAppChat[] = [
+  {
+    id: 'minseok-jihoon',
+    name: 'Jihoon',
+    subtitle: 'Online',
+    number: '+82 10-7712-4091',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.jihoon,
+    lastTime: 'Wed · 00:16',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-jh-1',
+        sender: 'me',
+        text: "Kyu is being super cold to me... He barely even looks at my face when we cross paths in the kitchen.",
+        time: 'Tuesday, 23:15',
+        read: true,
+      },
+      {
+        id: 'ms-jh-2',
+        sender: 'them',
+        text: "I noticed, Min... Kyu has been really closed off. Just give him some time, the fight with Kwanghee really messed with his head.",
+        time: 'Tuesday, 23:18',
+      },
+      {
+        id: 'ms-jh-3',
+        sender: 'me',
+        text: "It just really hurts, you know? We've been close friends for so long. He's being totally unreasonable with me, acting like I'm covering everything up.",
+        time: 'Tuesday, 23:20',
+        read: true,
+      },
+      {
+        id: 'ms-jh-4',
+        sender: 'them',
+        text: "I know what happened to you on Sunday night wasn't okay. I'm not going to force you to talk about anything.",
+        time: 'Tuesday, 23:22',
+      },
+      {
+        id: 'ms-jh-5',
+        sender: 'me',
+        text: "what did you and Suhwan end up doing that night?",
+        time: 'Tuesday, 23:25',
+        read: true,
+      },
+      {
+        id: 'ms-jh-6',
+        sender: 'them',
+        text: "I went after Jaehyuk to check if he was okay. But only Suhwan was there and he didn't know anything",
+        time: 'Tuesday, 23:28',
+      },
+      {
+        id: 'ms-jh-7',
+        sender: 'them',
+        text: "We figured Jaehyuk might be over at Mingyu's place on campus. Since we were starving, we stopped by McDonald's first.",
+        time: 'Tuesday, 23:31',
+      },
+      {
+        id: 'ms-jh-8',
+        sender: 'them',
+        text: "We headed to Mingyu's apartment on campus, it was already almost one in the morning. All the lights were out, which is weird for Mingyu and Siwoo. Nobody answered.",
+        time: 'Tuesday, 23:35',
+      },
+      {
+        id: 'ms-jh-9',
+        sender: 'me',
+        text: 'And then? Did you guys leave?',
+        time: 'Tuesday, 23:37',
+        read: true,
+      },
+      {
+        id: 'ms-jh-10',
+        sender: 'them',
+        text: "We were just about to leave when Mingyu showed up coming up the stairs. He didn't have anything on him, just his phone, and said he'd been rehearsing for his recital.",
+        time: 'Tuesday, 23:40',
+      },
+      {
+        id: 'ms-jh-11',
+        sender: 'them',
+        text: "We stood outside processing all of that. Not even ten minutes later, Siwoo showed up carrying a backpack. He walked straight in, acting cocky as hell, and locked himself in his bedroom without saying a word to us.",
+        time: 'Tuesday, 23:45',
+      },
+      {
+        id: 'ms-jh-12',
+        sender: 'them',
+        text: "We ended up crashing there with Mingyu until early morning. Just before dawn, we went back home to avoid another argument with Suhwan's grandma. Though I think Siwoo went back out again later while the three of us were asleep.",
+        time: 'Tuesday, 23:55',
+      },
+      {
+        id: 'ms-jh-13',
+        sender: 'me',
+        text: 'And what about Jaehyuk? Did he show up?',
+        time: 'Wednesday, 00:02',
+        read: true,
+      },
+      {
+        id: 'ms-jh-14',
+        sender: 'them',
+        text: "By the time we got back he was already home sleeping. Later, before heading out to work, I asked him where he'd been.",
+        time: 'Wednesday, 00:03',
+      },
+      {
+        id: 'ms-jh-15',
+        sender: 'them',
+        text: "He let slip that he was at someone's house... it must've been Dohyeon's place.",
+        time: 'Wednesday, 00:04',
+      },
+      {
+        id: 'ms-jh-16',
+        sender: 'me',
+        text: "That's so weird...",
+        time: 'Wednesday, 00:05',
+        read: true,
+      },
+      {
+        id: 'ms-jh-17',
+        sender: 'them',
+        text: 'Anyway, where are you right now?',
+        time: 'Wednesday, 00:08',
+      },
+      {
+        id: 'ms-jh-18',
+        sender: 'me',
+        text: "I'm staying at Wooje's place, it was the only spot I had to sleep.",
+        time: 'Wednesday, 00:12',
+        read: true,
+      },
+      {
+        id: 'ms-jh-19',
+        sender: 'them',
+        text: "Okay, stay put there and try to get some sleep. Text me tomorrow before you come back to the house.",
+        time: 'Wednesday, 00:16',
+      },
+    ],
+  },
+  {
+    id: 'minseok-kyu',
+    name: 'Kyu',
+    subtitle: 'Last seen today 01:02 PM',
+    number: '+82 10-9140-8821',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.kyu,
+    lastTime: 'Mon · 23:52',
+    unread: 1,
+    messages: [
+      {
+        id: 'ms-kyu-1',
+        sender: 'them',
+        text: "Where are you? Don't tell me you actually walked out after Kwanghee tonight.",
+        time: 'Monday, 04:00',
+      },
+      {
+        id: 'ms-kyu-2',
+        sender: 'them',
+        text: 'Minseok. Pick up your phone. Your things are still sitting by the door.',
+        time: 'Monday, 09:15',
+      },
+      {
+        id: 'ms-kyu-3',
+        sender: 'them',
+        text: "If you're going to keep defending him and hiding what went on here, stop pretending everything's normal.",
+        time: 'Monday, 13:42',
+      },
+      {
+        id: 'ms-kyu-4',
+        sender: 'them',
+        text: "I walked past campus and saw people from Dorm 304 saying you were over there. Why didn't you just come home?",
+        time: 'Monday, 17:18',
+      },
+      {
+        id: 'ms-kyu-5',
+        sender: 'them',
+        text: "Jihoon said you haven't even touched your bag. I'm pulling double hospital shifts all week—I don't have time to keep chasing you.",
+        time: 'Monday, 20:05',
+      },
+      {
+        id: 'ms-kyu-6',
+        sender: 'them',
+        text: 'Forget it. Whenever you finally decide to stop lying about Sunday night, leave your spare key on the counter.',
+        time: 'Monday, 23:52',
+      },
+    ],
+  },
+  {
+    id: 'minseok-wooje',
+    name: 'Wooje',
+    subtitle: 'Online',
+    number: '+82 10-5504-3912',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.wooje,
+    lastTime: 'Thu · 09:10',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-wj-1',
+        sender: 'me',
+        text: 'hey wooje... are you awake? can I sleep on your couch tonight',
+        time: 'Tuesday, 13:09',
+        read: true,
+      },
+      {
+        id: 'ms-wj-2',
+        sender: 'them',
+        text: "yeah of course hyung!! door's unlocked, come straight up",
+        time: 'Tuesday, 13:29',
+      },
+      {
+        id: 'ms-wj-3',
+        sender: 'them',
+        text: "are you okay?",
+        time: 'Tuesday, 13:30',
+      },
+      {
+        id: 'ms-wj-4',
+        sender: 'me',
+        text: "i'm okay, just exhausted. thank you seriously",
+        time: 'Tuesday, 13:35',
+        read: true,
+      },
+      {
+        id: 'ms-wj-5',
+        sender: 'them',
+        text: 'left an extra hoodie & water bottle on the table for you. grab some sleep, we can queue aram tomorrow if you want',
+        time: 'Tuesday, 13:54',
+      },
+    ],
+  },
+  {
+    id: 'minseok-hyunjun',
+    name: 'Hyunjun',
+    subtitle: 'Last seen today 11:23 AM',
+    number: '+82 10-8812-3041',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.hyunjun,
+    lastTime: 'Wed · 14:20',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-hj-1',
+        sender: 'them',
+        text: 'Minseok, were have you been?',
+        time: 'Tuesday, 18:10',
+      },
+      {
+        id: 'ms-hj-2',
+        sender: 'me',
+        text: "I'm staying at a friend's place for a bit. Thanks for checking in.",
+        time: 'Tuesday, 18:45',
+        read: true,
+      },
+      {
+        id: 'ms-hj-3',
+        sender: 'them',
+        text: "Wait—did you see TwinSkulls? Be careful out there today, seriously.",
+        time: 'Wednesday, 14:20',
+      },
+    ],
+  },
+  {
+    id: 'minseok-moon',
+    name: 'Moon',
+    subtitle: 'Last seen today 01:23 PM',
+    number: '+82 10-6321-3042',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.moon,
+    lastTime: 'Wed · 17:00',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-mn-1',
+        sender: 'them',
+        text: "Hey Minseok, some of Minhyung's spare textbooks and jacket are still in our room if you want them.",
+        time: 'Wednesday, 16:35',
+      },
+      {
+        id: 'ms-mn-2',
+        sender: 'me',
+        text: "Thanks Moon.",
+        time: 'Wednesday, 16:40',
+        read: true,
+      },
+      {
+        id: 'ms-mn-3',
+        sender: 'me',
+        text: "I'll ask Sanghyeok to bring the rest of his stuff over too, since he's already grabbing things from there.",
+        time: 'Wednesday, 16:42',
+        read: true,
+      },
+      {
+        id: 'ms-mn-4',
+        sender: 'them',
+        text: "Honestly, it still hasn't really sunk in that Minhyung's gone. He was such a good friend to both of us.",
+        time: 'Wednesday, 16:45',
+      },
+      {
+        id: 'ms-mn-5',
+        sender: 'me',
+        text: "Yeah... same here. It doesn't feel real at all.",
+        time: 'Wednesday, 16:47',
+        read: true,
+      },
+      {
+        id: 'ms-mn-6',
+        sender: 'them',
+        text: "Anyway, be careful with that Sanghyeok guy. He's kind of weird.",
+        time: 'Wednesday, 16:50',
+      },
+      {
+        id: 'ms-mn-7',
+        sender: 'me',
+        text: "Weird how? Why do you say that?",
+        time: 'Wednesday, 16:52',
+        read: true,
+      },
+      {
+        id: 'ms-mn-8',
+        sender: 'them',
+        text: "He's way too quiet and always acts like he's hiding something. Plus, he moves and reacts completely different from everyone else around here.",
+        time: 'Wednesday, 16:55',
+      },
+      {
+        id: 'ms-mn-9',
+        sender: 'me',
+        text: "I think he's just quieter than most people. That's pretty normal.",
+        time: 'Wednesday, 16:57',
+        read: true,
+      },
+      {
+        id: 'ms-mn-10',
+        sender: 'them',
+        text: "I don't know... it still feels weird to me. But with everything going on, everyone's a suspect anyway.",
+        time: 'Wednesday, 17:00',
+      },
+    ],
+  },
+  {
+    id: 'minseok-kwanghee',
+    name: 'Kwanghee',
+    subtitle: 'Offline',
+    number: '+82 10-3902-7745',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.kwanghee,
+    lastTime: 'Tue · 15:12',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-kh-1',
+        sender: 'them',
+        text: 'bro 💀 ',
+        time: 'Sunday, 18:20',
+      },
+      {
+        id: 'ms-kh-2',
+        sender: 'me',
+        text: 'wtf happened hyung',
+        time: 'Sunday, 18:24',
+        read: true,
+      },
+      {
+        id: 'ms-kh-3',
+        sender: 'them',
+        text: 'im sorry',
+        time: 'Sunday, 21:14',
+      },
+      {
+        id: 'ms-kh-4',
+        sender: 'them',
+        text: "I was seeing Jaehyuk too...",
+        time: 'Sunday, 21:16',
+      },
+      {
+        id: 'ms-kh-5',
+        sender: 'me',
+        text: "omg how could you do that?? you and Kyu JUST got back together?? why??",
+        time: 'Sunday, 21:18',
+        read: true,
+      },
+      {
+        id: 'ms-kh-6',
+        sender: 'them',
+        text: "it's complicated to explain like this... I know I messed up big time, I'm gonna try to fix it",
+        time: 'Sunday, 21:21',
+      },
+      {
+        id: 'ms-kh-7',
+        sender: 'me',
+        text: "honestly this makes me really sad... how could you betray Kyu like that",
+        time: 'Sunday, 21:23',
+        read: true,
+      },
+      {
+        id: 'ms-kh-8',
+        sender: 'them',
+        text: "I'm an idiot, I know I messed up, I own that. it's gonna be okay though, don't worry about it",
+        time: 'Sunday, 21:25',
+      },
+       {
+        id: 'ms-kh-9',
+        sender: 'me',
+        text: "anyway, he said you need to pick your things and leave.",
+        time: 'Sunday, 21:23',
+        read: true,
+      },
+      {
+        id: 'ms-kh-10',
+        sender: 'them',
+        text: "ok",
+        time: 'Sunday, 21:25',
+      },
+      {
+        id: 'ms-kh-11',
+        sender: 'me',
+        text: "tell me you're alive",
+        time: 'Tuesday, 15:12',
+        read: false,
+      },
+      {
+        id: 'ms-kh-12',
+        sender: 'me',
+        text: "i still have hope",
+        time: 'Tuesday, 15:12',
+        read: false,
+      },
+      {
+        id: 'ms-kh-13',
+        sender: 'me',
+        text: "i forgive you for what you did, just tell me you're alive please, i won't come after you just give me a sign",
+        time: 'Tuesday, 15:13',
+        read: false,
+      },
+      
+    ],
+  },
+  {
+    id: 'minseok-suhwan',
+    name: 'Suhwan',
+    subtitle: 'Online',
+    number: '+82 10-4489-1120',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.suhwan,
+    lastTime: 'Mon · 11:08',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-sh-1',
+        sender: 'me',
+        text: 'hey Suhwan, are you ok?',
+        time: 'Tuesday, 19:40',
+        read: true,
+      },
+      {
+        id: 'ms-sh-2',
+        sender: 'them',
+        text: "Yeah, why?",
+        time: 'Tuesday, 20:08',
+      },
+      {
+        id: 'ms-sh-1',
+        sender: 'me',
+        text: "I saw your tweets earlier...",
+        time: 'Tuesday, 20:05',
+        read: true,
+      },
+      {
+        id: 'ms-sh-2',
+        sender: 'them',
+        text: "it's fine, don't worry about it",
+        time: 'Tuesday, 20:08',
+      },
+      {
+        id: 'ms-sh-3',
+        sender: 'me',
+        text: "you can ask me if you need anything, seriously",
+        time: 'Tuesday, 20:09',
+        read: true,
+      },
+      {
+        id: 'ms-sh-4',
+        sender: 'them',
+        text: "its ok",
+        time: 'Tuesday, 20:11',
+      },
+      {
+        id: 'ms-sh-5',
+        sender: 'me',
+        text: "Wooje was actually talking about you earlier",
+        time: 'Tuesday, 20:13',
+        read: true,
+      },
+      {
+        id: 'ms-sh-6',
+        sender: 'them',
+        text: "wait seriously? what?",
+        time: 'Tuesday, 20:15',
+      },
+      {
+        id: 'ms-sh-7',
+        sender: 'me',
+        text: "nothing crazy, just that you're really cool and he wanted to get closer to you",
+        time: 'Tuesday, 20:17',
+        read: true,
+      },
+      {
+        id: 'ms-sh-8',
+        sender: 'them',
+        text: "I wanted to get to know him better too but rn is a terrible time",
+        time: 'Tuesday, 20:20',
+      },
+      {
+        id: 'ms-sh-9',
+        sender: 'me',
+        text: "I get that, but he still wants to see you, even if it's just going to the movies or something",
+        time: 'Tuesday, 20:22',
+        read: true,
+      },
+      {
+        id: 'ms-sh-10',
+        sender: 'them',
+        text: "I'll think about it",
+        time: 'Tuesday, 20:24',
+      },
+      {
+        id: 'ms-sh-11',
+        sender: 'me',
+        text: "ok",
+        time: 'Tuesday, 20:24',
+      },
+      {
+        id: 'ms-sh-12',
+        sender: 'me',
+        text: "Wooje is a little clingy sometimes, so don't be mean to him",
+        time: 'Tuesday, 20:26',
+        read: true,
+      },
+      {
+        id: 'ms-sh-13',
+        sender: 'them',
+        text: "don't worry hyung",
+        time: 'Tuesday, 20:28',
+      },
+
+    ],
+  },
+  {
+    id: 'minseok-minhyung',
+    name: 'Lee Minhyung',
+    subtitle: 'Classmate',
+    number: '+82 10-4402-0188',
+    avatarUrl: SOCIAL_MEDIA_AVATARS.minhyung,
+    lastTime: 'Sat · 10:22',
+    unread: 0,
+    messages: [
+      {
+        id: 'ms-mh-1',
+        sender: 'them',
+        text: 'yo minseok bring your laptop to study room B after lecture, i finally cut the ending scene',
+        time: 'Friday, 11:45',
+      },
+      {
+        id: 'ms-mh-2',
+        sender: 'me',
+        text: "RUNNING RIGHT NOW!! don't start without me!!",
+        time: 'Friday, 11:47',
+        read: true,
+      },
+      {
+        id: 'ms-mh-3',
+        sender: 'them',
+        text: "bringing the spare mic tomorrow too so don't stress about the presentation audio",
+        time: 'Friday, 15:30',
+      },
+      {
+        id: 'ms-mh-4',
+        sender: 'me',
+        text: "Minhyung tell me that news alert isn't real",
+        time: 'Saturday, 10:20',
+        read: false,
+      },
+      {
+        id: 'ms-mh-5',
+        sender: 'me',
+        text: 'Pick up please',
+        time: 'Saturday, 10:22',
+        read: false,
+      },
+    ],
+  },
+];
+
+export const MINSEOK_PHONE_NOTES: NoteItem[] = [
+  {
+    id: 'ms-note-1',
+    title: 'shopping list',
+    body: '- Milk + iced coffee cans\n- Cough drops\n- Bandages & bottled water\n- Extra phone charger cable\n- shampoo extra\n- candy bar to suhwan\n-',
+    updatedAt: 'Today, 11:50',
+  },
+  {
+    id: 'ms-note-2',
+    title: 'want to play',
+    body: '- Minesweeper (hard)\n- that stupid rhythm game on mute',
+    updatedAt: 'Yesterday, 22:14',
+  },
+  {
+    id: 'ms-note-4',
+    title: '...',
+    body: 'quiet hallways and late lights,\nkeeping every word inside.\nif the night gets way too cold,\nstill i’m here until you hold.',
+    updatedAt: 'Sunday, 01:42',
+  },
+];
+
+export const MINSEOK_GALLERY_PHOTOS: PhotoItem[] = [
+  {
+    id: 'ms-photo-1',
+    title: 'Bath Time',
+    date: 'Oct 28 · 21:14',
+    location: 'Gyeong-gwan',
+    palette: ['#f5ebe0', '#e3d5ca', '#d5bdaf'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/e56493ca2058be56006468988bba7aa0_2087155f.jpg'
+    ),
+    favorite: true,
+    caption: 'Looks completely betrayed after getting washed.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-2',
+    title: 'Tiny Chaos',
+    date: 'Oct 27 · 19:40',
+    location: 'Seongnam House',
+    palette: ['#cbd5e1', '#94a3b8', '#475569'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/4b305bbba9ba2151b0e68931d2303492_9f35d319.jpg'
+    ),
+    favorite: true,
+    caption: 'Mid-bark blur on the living room sofa.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-3',
+    title: 'Car Ride Selfie',
+    date: 'Oct 26 · 15:22',
+    location: 'Seongnam-ro',
+    palette: ['#7f1d1d', '#991b1b', '#1f2937'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/f929a65eb338cf7bc317cc33ded6b0d7_a3eb6b58.jpg'
+    ),
+    favorite: false,
+    caption: 'Stuck in afternoon traffic heading back toward campus.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-4',
+    title: 'Salon Check',
+    date: 'Oct 25 · 14:10',
+    location: 'Downtown Gyeong-gwan',
+    palette: ['#78350f', '#92400e', '#d6d3d1'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/9ac0b778907103c0afe4df6f5aba9ebb_e8cb718c.jpg'
+    ),
+    favorite: false,
+    caption: 'Quick trim before the weekend.',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-5',
+    title: 'Late Dinner Pasta',
+    date: 'Oct 24 · 22:05',
+    location: 'Seongnam House · Living Room',
+    palette: ['#44403c', '#78716c', '#d6d3d1'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/07729bac696f9bd979762f151ed8b653_33a1a0a5.jpg'
+    ),
+    favorite: false,
+    caption: 'Couch dinner after lecture.',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-6',
+    title: 'Night Patio',
+    date: 'Oct 24 · 20:18',
+    location: 'Seongnam-ro Café Street',
+    palette: ['#18181b', '#27272a', '#ea580c'],
+    dataUrl: resolveAssetUrl(
+      '/assets/aistudio/e30c2fcfe5a4a21fd9f47ec82c7582d0_a0d77d67.jpg'
+    ),
+    favorite: false,
+    caption: 'Stopped by the outdoor counter for warm tea.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-7',
+    title: 'Iced Drinks & Digicams',
+    date: 'Oct 23 · 15:45',
+    location: 'Campus Courtyard Café',
+    palette: ['#3f6212', '#78350f', '#a8a29e'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_e56e31dc.png'),
+    favorite: true,
+    caption: 'Four iced drinks and two old silver cameras on the bench.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-8',
+    title: 'Bungeoppang Stop',
+    date: 'Oct 23 · 17:10',
+    location: 'Alleyway Bakery',
+    palette: ['#b45309', '#d97706', '#a8a29e'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_2e5740ba.png'),
+    favorite: false,
+    caption: 'Warm fish-shaped pastries before heading home.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-9',
+    title: 'Autumn Walk',
+    date: 'Oct 22 · 17:55',
+    location: 'Gyeong-gwan Campus Path',
+    palette: ['#365314', '#57534e', '#d6d3d1'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_b5cbfff4.png'),
+    favorite: false,
+    caption: 'Taking selfies by the stone wall covered in fallen leaves.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-10',
+    title: 'Midnight Watermelon',
+    date: 'Oct 21 · 23:40',
+    location: 'Seongnam House',
+    palette: ['#be123c', '#fda4af', '#f5f5f4'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_90f10aa1.png'),
+    favorite: false,
+    caption: 'Splitting two bowls of cold watermelon on the bed.',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-11',
+    title: 'Café Shift Laugh',
+    date: 'Oct 20 · 13:20',
+    location: 'Campus Arena Café',
+    palette: ['#991b1b', '#d97706', '#e7e5e4'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_18b40cbf.png'),
+    favorite: true,
+    caption: 'Behind the counter during afternoon rush.',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-12',
+    title: 'Latte Prep',
+    date: 'Oct 20 · 13:24',
+    location: 'Campus Arena Café',
+    palette: ['#57534e', '#a8a29e', '#fef3c7'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_e32903d9.png'),
+    favorite: false,
+    caption: 'Concentrating way too hard on pouring milk.',
+    source: 'gallery',
+  },
+  {
+    id: 'ms-photo-13',
+    title: 'Glass Escalator',
+    date: 'Oct 19 · 16:05',
+    location: 'Gyeong-gwan Station',
+    palette: ['#0f172a', '#475569', '#bae6fd'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_2f71bb48.png'),
+    favorite: false,
+    caption: 'Heading downstairs after grabbing takeout.',
+    source: 'camera',
+  },
+  {
+    id: 'ms-photo-14',
+    title: 'Campus Sidewalk',
+    date: 'Oct 18 · 11:30',
+    location: 'Engineering Quad',
+    palette: ['#334155', '#94a3b8', '#e2e8f0'],
+    dataUrl: resolveAssetUrl('/assets/aistudio/image_34e6aa77.png'),
+    favorite: false,
+    caption: 'Rushing past the quad before morning lecture.',
+    source: 'camera',
+  },
+];
+
+export const MINSEOK_CALL_LOGS: CallLogItem[] = [
+  {
+    id: 'ms-call-1',
+    name: 'Kyu',
+    number: '+82 10-9140-8821',
+    status: 'Missed',
+    time: '09:14',
+    dateLabel: 'Monday',
+  },
+  {
+    id: 'ms-call-2',
+    name: 'Wooje',
+    number: '+82 10-5504-3912',
+    status: 'Outgoing',
+    time: '00:08',
+    dateLabel: 'Wednesday',
+    durationLabel: '2m 14s',
+  },
+  {
+    id: 'ms-call-3',
+    name: 'Kwanghee',
+    number: '+82 10-3902-7745',
+    status: 'Outgoing',
+    time: '15:10',
+    dateLabel: 'Tuesday',
+    durationLabel: 'No answer',
+  },
+  {
+    id: 'ms-call-4',
+    name: 'Jihoon',
+    number: '+82 10-7712-4091',
+    status: 'Incoming',
+    time: '23:12',
+    dateLabel: 'Tuesday',
+    durationLabel: '1m 48s',
+  },
 ];

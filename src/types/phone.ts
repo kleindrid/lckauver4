@@ -19,11 +19,20 @@ export type AppId =
 
 export type LanguageMode = 'en' | 'pt';
 
+export type PhoneOwner = 'sanghyeok' | 'minseok';
+
+export type MinseokGameId =
+  | 'game-rift'
+  | 'game-valley'
+  | 'game-phasma'
+  | 'game-odyssey';
+
 export type WallpaperId =
   | 'seongnam-night'
   | 'aurora-wave'
   | 'midnight-indigo'
-  | 'emerald-dusk';
+  | 'emerald-dusk'
+  | 'minseok-pastel';
 
 export interface ChapterInfo {
   id: number;
@@ -87,6 +96,7 @@ export interface WhatsAppMessage {
   text: string;
   time: string;
   read?: boolean;
+  imageUrl?: string;
   attachment?: {
     type: 'dossier';
     title: string;
@@ -101,6 +111,7 @@ export interface ScriptedChatStep {
   text: string;
   time: string;
   delayMs?: number;
+  imageUrl?: string;
   articleAttachment?: WhatsAppArticleAttachment;
 }
 

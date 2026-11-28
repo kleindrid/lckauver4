@@ -21,7 +21,7 @@ sender: them
 senderName: Hyunjun
 time: 02:42
 initial: true
-text: don't look at me, I've been suffering over macroeconomics slides since 10
+text: not meeeeeeeee
 
 ---
 sender: them
@@ -35,7 +35,7 @@ sender: them
 senderName: Moon
 time: 02:43
 initial: true
-text: three drops doesn't make iced coffee, Minhyung.
+text: WTFF BRO
 
 ---
 sender: them
@@ -56,28 +56,21 @@ sender: them
 senderName: Lee Minhyung
 time: 02:46
 initial: true
-text: ...maybe? editing my vlog took six hours and my brain needed sodium
+text: ...maybe? my brain needed sodium
 
 ---
 sender: them
 senderName: Moon
 time: 02:47
 initial: true
-text: unbelievable. tomorrow you're buying fried chicken for the whole room, no excuses
+text: unbelievable. 
 
 ---
 sender: them
 senderName: Lee Minhyung
 time: 02:48
 initial: true
-text: fine, fine, spicy boneless if you guys actually subscribe to my channel
-
----
-sender: them
-senderName: Hyunjun
-time: 02:49
-initial: true
-text: bro nobody is subscribing for a 20-minute montage of you adjusting a tripod
+text: fine, fine, spicy boneless tonight its on me.
 
 ---
 sender: them
